@@ -1,466 +1,2071 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GEMZ 💎</title>
-    <style>
-        :root {
-            --primary: #2b5876;
-            --secondary: #4e4376;
-            --accent: #ff9f43;
-            --light: #f8f9fa;
-            --dark: #2d3436;
-            --success: #2ecc71;
-            --error: #e74c3c;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--dark);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .app-container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .header h1 {
-            margin: 0;
-            color: var(--primary);
-            font-size: 32px;
-            letter-spacing: 2px;
-        }
-        .sound-hint {
-            font-size: 12px;
-            color: #7f8c8d;
-            margin-top: 5px;
-        }
-        .scoreboard {
-            display: flex;
-            justify-content: space-between;
-            margin: 20px 0;
-            background: var(--light);
-            padding: 10px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .timer-box {
-            font-size: 48px;
-            font-weight: bold;
-            color: #d63031;
-            margin: 15px 0;
-            transition: color 0.3s;
-        }
-        .timer-box.time-low {
-            color: #c0392b;
-            animation: pulse 0.5s infinite;
-        }
-        .card-display {
-            border: 3px solid var(--primary);
-            border-radius: 15px;
-            padding: 20px;
-            min-height: 180px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: #fff;
-            margin-bottom: 20px;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
-        }
-        .card-category {
-            font-weight: bold;
-            text-transform: uppercase;
-            color: var(--accent);
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-        .card-content {
-            font-size: 18px;
-            line-height: 1.5;
-        }
-        .taboo-list {
-            margin-top: 15px;
-            padding: 0;
-            list-style: none;
-        }
-        .taboo-list li {
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #e74c3c;
-            display: inline-block;
-            margin: 0 8px;
-            font-size: 14px;
-            background: #fce4e4;
-            padding: 3px 8px;
-            border-radius: 5px;
-        }
-        .answer-box {
-            margin-top: 15px;
-            padding: 10px;
-            background: #e8f8f5;
-            border-radius: 8px;
-            color: #27ae60;
-            font-weight: bold;
-            display: none;
-            font-size: 15px;
-            border: 1px dashed #2ecc71;
-        }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        button {
-            flex: 1;
-            padding: 12px;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-draw { background-color: var(--accent); color: white; }
-        .btn-reveal { background-color: #3498db; color: white; margin-bottom: 10px; width: 100%; }
-        .btn-correct { background-color: #2ecc71; color: white; }
-        .btn-wrong { background-color: #e74c3c; color: white; }
-        .btn-reset { background-color: #7f8c8d; color: white; font-size: 14px; padding: 8px; margin-top: 15px; width: 100%; }
-        button:active { transform: scale(0.98); }
-        button:disabled { background-color: #b2bec3; color: #dfe6e9; cursor: not-allowed; }
+  <meta charset="UTF-8" />
+  <title>GEMZ — Bible Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b5876" />
+  <style>
+    :root {
+      /* Jewel Tone theme */
+      --primary-blue: #2b5876;
+      --secondary-purple: #4e4376;
+      --accent-orange: #ff9f43;
+      --light-gray: #f8f9fa;
+      --dark-charcoal: #2d3436;
+      --success-green: #2ecc71;
+      --error-red: #e74c3c;
 
-        /* Animations */
-        @keyframes flash-green {
-            0%, 100% { background: white; }
-            50% { background: #d5f5e3; }
-        }
-        @keyframes shake-red {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-        .flash-success {
-            animation: flash-green 0.6s ease;
-        }
-        .shake-fail {
-            animation: shake-red 0.5s ease;
-        }
-        .score-pop {
-            display: inline-block;
-            animation: pop 0.4s ease;
-        }
-        @keyframes pop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-            100% { transform: scale(1); }
-        }
-    </style>
-</head>
-<body>
-
-<div class="app-container" id="gameContainer">
-    <div class="header">
-        <h1>GEMZ 💎</h1>
-        <div class="sound-hint">🔊 Tap “Draw Next Card” to enable sound</div>
-    </div>
-
-    <div class="scoreboard">
-        <div>Team A: <span id="scoreA">0</span></div>
-        <div>Current Turn: <span id="currentTeam">Team A</span></div>
-        <div>Team B: <span id="scoreB">0</span></div>
-    </div>
-
-    <div class="timer-box" id="timer">60</div>
-
-    <div class="card-display" id="cardDisplay">
-        <div class="card-category">Ready?</div>
-        <div class="card-content">Press "Draw Next Card" to start your turn!</div>
-    </div>
-
-    <button class="btn-reveal" id="btnReveal" onclick="revealAnswer()" style="display: none;">👁️ Reveal Answer</button>
-
-    <div class="btn-group">
-        <button class="btn-draw" id="btnDraw" onclick="drawCard()">Draw Next Card</button>
-    </div>
-    <div class="btn-group">
-        <button class="btn-correct" id="btnCorrect" onclick="handleScore(true)" disabled>Correct</button>
-        <button class="btn-wrong" id="btnWrong" onclick="handleScore(false)" disabled>Pass / Fail</button>
-    </div>
-
-    <button class="btn-reset" onclick="resetGame()">🔄 Reset Match Scores</button>
-</div>
-
-<!-- Sound Effects (reliable direct links) -->
-<audio id="soundStart" preload="auto">
-    <source src="https://www.soundjay.com/buttons/sounds/button-30.mp3" type="audio/mpeg">
-</audio>
-<audio id="soundTimeUp" preload="auto">
-    <source src="https://www.soundjay.com/misc/sounds/fail-buzzer-01.mp3" type="audio/mpeg">
-</audio>
-<audio id="soundCorrect" preload="auto">
-    <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" type="audio/mpeg">
-</audio>
-<audio id="soundWrong" preload="auto">
-    <source src="https://www.soundjay.com/misc/sounds/fail-trombone-01.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-    const gameDeck = [
-        // --- ORIGINAL 1-POINT TRIVIA (10) ---
-        { type: "Trivia (1pt)", content: "Who was the left-handed judge who delivered Israel from Moabite oppression by executing King Eglon?", answer: "Ehud (Judges 3:15)" },
-        { type: "Trivia (1pt)", content: "In what year did the Bible Students officially adopt the scriptural name 'Jehovah's Witnesses' at a convention in Columbus, Ohio?", answer: "1931 (Proclaimers, chap. 11)" },
-        { type: "Trivia (1pt)", content: "In which prominent Middle Eastern river was Jesus baptized by John the Baptist?", answer: "Jordan River (Matthew 3:13)" },
-        { type: "Trivia (1pt)", content: "According to the Genesis account, upon which mountainous region did Noah's ark finally come to rest as the floodwaters receded?", answer: "Mountains of Ararat (Genesis 8:4)" },
-        { type: "Trivia (1pt)", content: "Which major body of water did Jehovah split so that the escaping Israelites could pass through safely on dry ground?", answer: "Red Sea (Exodus 14:21)" },
-        { type: "Trivia (1pt)", content: "Which faithful Moabite woman expressed extraordinary loyalty to her mother-in-law Naomi with the famous words, 'Where you go I will go'?", answer: "Ruth (Ruth 1:16)" },
-        { type: "Trivia (1pt)", content: "Charles Taze Russell published the very first issue of the magazine originally titled Zion's Watch Tower and Herald of Christ's Presence in which year?", answer: "1879 (July 1879)" },
-        { type: "Trivia (1pt)", content: "Which faithful pre-Flood patriarch walked with the true God and was transferred so that he did not see death?", answer: "Enoch (Genesis 5:24 / Hebrews 11:5)" },
-        { type: "Trivia (1pt)", content: "Jesus performed his very first recorded miracle—turning water into fine wine at a wedding feast—in which specific village of Galilee?", answer: "Cana (John 2:1-11)" },
-        { type: "Trivia (1pt)", content: "With how many total men did Jehovah instruct Gideon to retain for battle against the massive host of Midianites?", answer: "300 men (Judges 7:7)" },
-
-        // --- ORIGINAL 3-POINT DEEP TRIVIA (10) ---
-        { type: "Trivia (3pt Deep)", content: "What was the name of the first month of the Jewish sacred calendar before it was renamed 'Nisan' after the Babylonian exile?", answer: "Abib (Exodus 13:4)" },
-        { type: "Trivia (3pt Deep)", content: "The Apostle John was exiled to the rocky island of Patmos where he received the visions of Revelation. In which specific sea is Patmos located?", answer: "Aegean Sea (Revelation 1:9)" },
-        { type: "Trivia (3pt Deep)", content: "During the reign of which Medo-Persian ruler was Daniel thrown into the lions' pit because he continued praying to Jehovah?", answer: "Darius the Mede (Daniel 6:6-9)" },
-        { type: "Trivia (3pt Deep)", content: "According to the opening verse of the book of Job, in what specific land did this faithful and blameless man reside?", answer: "The land of Uz (Job 1:1)" },
-        { type: "Trivia (3pt Deep)", content: "Before traveling to Jerusalem to lead the rebuilding of its broken walls, Nehemiah held the high-ranking position of cupbearer to which Persian king?", answer: "Artaxerxes I (Nehemiah 2:1)" },
-        { type: "Trivia (3pt Deep)", content: "In Paul's second letter to Timothy, the apostle speaks with deep appreciation about the unhypocritical faith that first dwelt in which two female relatives of Timothy?", answer: "Lois and Eunice (2 Timothy 1:5)" },
-        { type: "Trivia (3pt Deep)", content: "When 'The Golden Age' was first published in October 1919, who was appointed by J.F. Rutherford to serve as its very first chief editor?", answer: "Clayton J. Woodworth" },
-        { type: "Trivia (3pt Deep)", content: "During Paul's tumultuous voyage to Rome, his ship struggled against the wind and sought shelter by running under the lee of a tiny island named Cauda. This island sits off the southern coast of which massive Mediterranean island?", answer: "Crete (Acts 27:16)" },
-        { type: "Trivia (3pt Deep)", content: "When Paul was shipwrecked on Melita (Malta), Acts 28:7 mentions a hospitable man named Publius who entertained the survivors. What specific official title did Publius hold on the island?", answer: "The Chief Man of the Island (Acts 28:7)" },
-        { type: "Trivia (3pt Deep)", content: "Which faithful prophet was commanded by Jehovah to marry a woman named Gomer who later became unfaithful, using his painful domestic situation as a visual illustration?", answer: "Hosea (Hosea 1:2-3)" },
-
-        // --- NEW 1-POINT TRIVIA (10) ---
-        { type: "Trivia (1pt)", content: "Who was the first Christian martyr, stoned to death for his faith?", answer: "Stephen (Acts 7:54-60)" },
-        { type: "Trivia (1pt)", content: "What is the last book of the Hebrew Scriptures (Old Testament)?", answer: "Malachi" },
-        { type: "Trivia (1pt)", content: "Which apostle was known as 'the doubter' until he saw the resurrected Jesus?", answer: "Thomas (John 20:24-29)" },
-        { type: "Trivia (1pt)", content: "What city did Paul and Silas preach in while imprisoned, causing an earthquake?", answer: "Philippi (Acts 16:25-26)" },
-        { type: "Trivia (1pt)", content: "Who was the mother of Samuel, who dedicated him to Jehovah’s service?", answer: "Hannah (1 Samuel 1:20-28)" },
-        { type: "Trivia (1pt)", content: "Which king of Judah was healed of a serious illness after praying to Jehovah?", answer: "Hezekiah (2 Kings 20:1-6)" },
-        { type: "Trivia (1pt)", content: "What miracle did Elisha perform for a widow who had only a small jar of oil?", answer: "Multiplied her oil (2 Kings 4:1-7)" },
-        { type: "Trivia (1pt)", content: "Who was the Roman governor who presided over Jesus’ trial?", answer: "Pontius Pilate (Matthew 27:11-26)" },
-        { type: "Trivia (1pt)", content: "What is the shortest verse in the Bible?", answer: "“Jesus wept.” (John 11:35)" },
-        { type: "Trivia (1pt)", content: "Who denied Jesus three times before the rooster crowed?", answer: "Peter (Matthew 26:69-75)" },
-
-        // --- NEW 3-POINT DEEP TRIVIA (10) ---
-        { type: "Trivia (3pt Deep)", content: "In what year did the Governing Body of Jehovah’s Witnesses move its headquarters to Warwick, New York?", answer: "2016" },
-        { type: "Trivia (3pt Deep)", content: "What was the original name of the *Watchtower* magazine when first published in 1879?", answer: "Zion’s Watch Tower and Herald of Christ’s Presence" },
-        { type: "Trivia (3pt Deep)", content: "Which Bible character said, 'As for me and my house, we will serve Jehovah'?", answer: "Joshua (Joshua 24:15)" },
-        { type: "Trivia (3pt Deep)", content: "What was the name of the angel who appeared to Mary to announce Jesus’ birth?", answer: "Gabriel (Luke 1:26-38)" },
-        { type: "Trivia (3pt Deep)", content: "How many books are in the Christian Greek Scriptures (New Testament)?", answer: "27" },
-        { type: "Trivia (3pt Deep)", content: "Which prophet was fed by ravens during a drought?", answer: "Elijah (1 Kings 17:2-6)" },
-        { type: "Trivia (3pt Deep)", content: "Who was the first person to see the resurrected Jesus according to John 20?", answer: "Mary Magdalene (John 20:11-18)" },
-        { type: "Trivia (3pt Deep)", content: "What language did Jesus most likely speak in everyday life?", answer: "Aramaic" },
-        { type: "Trivia (3pt Deep)", content: "Which disciple replaced Judas Iscariot after his death?", answer: "Matthias (Acts 1:23-26)" },
-        { type: "Trivia (3pt Deep)", content: "What was the name of the ship that carried Charles Taze Russell and associates on their first overseas preaching tour in 1891?", answer: "Not specified in standard JW histories (trick question)" },
-
-        // --- DESCRIBE CARDS (TABOO STYLING) ---
-        { type: "Describe", content: "Get your team to guess: <strong>THE CITY OF REFUGE</strong>", taboo: ["Levite", "Run", "Safety", "Shelter", "Accident"] },
-        { type: "Describe", content: "Get your team to guess: <strong>NOAH'S ARK</strong>", taboo: ["Flood", "Wood", "Animals", "Rain", "Boat"] },
-        { type: "Describe", content: "Get your team to guess: <strong>THE TEN COMMANDMENTS</strong>", taboo: ["Moses", "Stone", "Ten", "Law", "Mount"] },
-        { type: "Describe", content: "Get your team to guess: <strong>DAVID AND GOLIATH</strong>", taboo: ["Giant", "Sling", "Stone", "Shepherd", "Fight"] },
-        { type: "Describe", content: "Get your team to guess: <strong>THE LAST SUPPER</strong>", taboo: ["Jesus", "Bread", "Wine", "Disciples", "Night"] }
-    ];
-
-    let scoreA = 0;
-    let scoreB = 0;
-    let isTeamATurn = true;
-    let timerInterval;
-    let currentCardPoints = 1;
-    let currentCardIndex = -1;
-    let usedCardIndices = [];
-    let soundEnabled = false;
-
-    const cardDisplayEl = document.getElementById('cardDisplay');
-    const btnDraw = document.getElementById('btnDraw');
-    const btnReveal = document.getElementById('btnReveal');
-    const btnCorrect = document.getElementById('btnCorrect');
-    const btnWrong = document.getElementById('btnWrong');
-    const timerEl = document.getElementById('timer');
-    const gameContainer = document.getElementById('gameContainer');
-
-    const soundStart = document.getElementById('soundStart');
-    const soundTimeUp = document.getElementById('soundTimeUp');
-    const soundCorrect = document.getElementById('soundCorrect');
-    const soundWrong = document.getElementById('soundWrong');
-
-    function ensureSoundEnabled() {
-        if (!soundEnabled) {
-            soundEnabled = true;
-            // Try to unlock audio on mobile
-            [soundStart, soundTimeUp, soundCorrect, soundWrong].forEach(s => {
-                s.load();
-                s.volume = 0.7;
-            });
-        }
+      --line: rgba(255,255,255,0.18);
+      --shadow: 0 25px 80px rgba(0,0,0,0.5);
+      --focus: #ffe49a;
     }
 
-    function playSound(soundEl) {
-        if (!soundEnabled) return;
-        try {
-            soundEl.currentTime = 0;
-            soundEl.play().catch(() => {});
-        } catch (e) {
-            // Ignore autoplay errors
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+      color: var(--dark-charcoal);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      padding: 16px;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    a {
+      color: #0b4f6c;
+      text-decoration: underline;
+    }
+
+    .app {
+      width: min(1220px, 96vw);
+      margin: 0 auto;
+      padding: 10px 0 36px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: 0.1em;
+      font-size: 24px;
+      color: var(--light-gray);
+    }
+
+    .gem {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff0b0, #d89d2c);
+      color: #111;
+      box-shadow: 0 10px 35px rgba(255,159,67,0.33);
+    }
+
+    .logo-text {
+      font-size: 24px;
+    }
+
+    .logo-z {
+      color: var(--accent-orange);
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--light-gray);
+      font-size: 11px;
+      white-space: nowrap;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.92);
+      border: 2px solid var(--primary-blue);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 18px 24px 25px;
+    }
+
+    .hero .big {
+      font-size: 62px;
+      filter: drop-shadow(0 12px 25px rgba(255,159,67,0.22));
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      margin: 4px 0 8px;
+      letter-spacing: -0.07em;
+      color: var(--primary-blue);
+    }
+
+    .hero h1 span {
+      color: var(--accent-orange);
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: #555;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 9px;
+      margin: 18px 0 20px;
+    }
+
+    .feature {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,0.6);
+      text-align: center;
+      color: var(--dark-charcoal);
+    }
+
+    .feature b {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: var(--primary-blue);
+    }
+
+    .feature small {
+      color: #666;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    .setup {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .box {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.7);
+      color: var(--dark-charcoal);
+    }
+
+    .box h2 {
+      font-size: 15px;
+      margin: 0 0 14px;
+      color: var(--primary-blue);
+    }
+
+    label {
+      display: block;
+      color: #555;
+      font-size: 11px;
+      margin: 0 0 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: var(--dark-charcoal);
+      outline: 0;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(255,159,67,0.25);
+    }
+
+    .team-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .colors {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .dot {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .dot.sel {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px rgba(0,0,0,0.5);
+      transform: scale(1.08);
+    }
+
+    .btn {
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-weight: 900;
+      transition: transform 0.15s, filter 0.15s, opacity 0.15s;
+      min-height: 44px;
+    }
+
+    .btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .primary {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #e0e0e0;
+      color: var(--dark-charcoal);
+      border: 1px solid #ccc;
+    }
+
+    .danger {
+      background: var(--error-red);
+      color: #fff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.8);
+      color: var(--dark-charcoal);
+    }
+
+    .stat b {
+      font-size: 19px;
+      display: block;
+      color: var(--primary-blue);
+    }
+
+    .stat small {
+      color: #666;
+      font-size: 10px;
+    }
+
+    .policy {
+      margin-top: 15px;
+    }
+
+    .policy p {
+      color: #666;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      text-align: center;
+      color: #777;
+      font-size: 10px;
+    }
+
+    /* Game screen */
+    .game-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .scorebox {
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--light-gray);
+      min-width: 0;
+      color: var(--dark-charcoal);
+    }
+
+    .tn {
+      font-size: 13px;
+      font-weight: 950;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--primary-blue);
+    }
+
+    .score {
+      font-size: 30px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      color: var(--dark-charcoal);
+    }
+
+    .turn {
+      text-align: center;
+    }
+
+    .turn small {
+      display: block;
+      color: #666;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .turn b {
+      font-size: 16px;
+      color: var(--primary-blue);
+    }
+
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .team {
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255,255,255,0.7);
+      transition: 0.2s;
+      min-width: 0;
+      color: var(--dark-charcoal);
+    }
+
+    .team.active {
+      outline: 2px solid var(--accent-orange);
+      background: rgba(255,159,67,0.15);
+      transform: translateY(-1px);
+    }
+
+    .team-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .team-left {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .mini {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .team-name {
+      font-size: 10px;
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .team-score {
+      font-size: 18px;
+      font-weight: 950;
+      margin-top: 4px;
+      color: var(--dark-charcoal);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 285px;
+      gap: 16px;
+    }
+
+    .play {
+      padding: 20px;
+    }
+
+    .turn-banner {
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: rgba(255,159,67,0.15);
+      border: 1px solid rgba(255,159,67,0.35);
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--dark-charcoal);
+    }
+
+    .turn-banner small {
+      display: block;
+      color: #666;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .turn-banner b {
+      display: block;
+      margin-top: 3px;
+      font-size: 17px;
+      color: var(--primary-blue);
+    }
+
+    .timer-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 6px auto 10px;
+    }
+
+    .timer {
+      width: 170px;
+      height: 170px;
+      position: relative;
+    }
+
+    .timer svg {
+      width: 170px;
+      height: 170px;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 0 22px rgba(255,159,67,0.25));
+    }
+
+    .timer circle {
+      fill: none;
+      stroke-width: 10;
+    }
+
+    .track {
+      stroke: rgba(0,0,0,0.15);
+    }
+
+    .prog {
+      stroke: var(--accent-orange);
+      stroke-linecap: round;
+      transition: stroke 0.18s linear;
+    }
+
+    .timer-core {
+      position: absolute;
+      inset: 21px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #1a253c, #0a0f1c);
+      box-shadow: inset 0 0 35px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .num {
+      font-size: 48px;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+      text-align: center;
+      color: var(--light-gray);
+    }
+
+    .secs {
+      font-size: 9px;
+      text-transform: uppercase;
+      color: #aaa;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+
+    .timer.warning .timer-core {
+      animation: pulse 0.65s infinite;
+    }
+
+    .timer.warning .prog {
+      stroke: var(--error-red);
+      filter: drop-shadow(0 0 10px rgba(231,76,60,0.66));
+    }
+
+    .timer.warning .num {
+      color: var(--error-red);
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 35px rgba(231,76,60,0.35), inset 0 0 35px rgba(0,0,0,0.7);
+      }
+    }
+
+    .display {
+      min-height: 420px;
+      border: 2px solid var(--primary-blue);
+      border-radius: 22px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      color: var(--dark-charcoal);
+    }
+
+    .display::after {
+      content: "";
+      position: absolute;
+      inset: auto -10px -40px;
+      height: 45px;
+      background: radial-gradient(circle, rgba(255,159,67,0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .card-in {
+      animation: cardIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .cat {
+      font-size: 18px;
+      color: var(--accent-orange);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .topic {
+      margin-top: 10px;
+      color: #777;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .pts {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,159,67,0.2);
+      color: #b35900;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .q {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.25;
+      font-weight: 850;
+      max-width: 860px;
+      margin: 15px 0 8px;
+      color: var(--dark-charcoal);
+    }
+
+    .ans {
+      margin-top: 16px;
+      padding: 15px 20px;
+      border-radius: 13px;
+      background: rgba(46,204,113,0.15);
+      border: 1px dashed var(--success-green);
+      color: #0b6b3a;
+      font-weight: 900;
+      max-width: 900px;
+      font-size: 20px;
+    }
+
+    .hint {
+      margin-top: 12px;
+      color: #555;
+      font-size: 15px;
+      max-width: 850px;
+    }
+
+    .hint b {
+      color: var(--primary-blue);
+    }
+
+    .forbidden {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .forbidden span {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(231,76,60,0.15);
+      border: 1px solid rgba(231,76,60,0.45);
+      color: #a11f14;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .source {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .answer-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 520px;
+      justify-content: center;
+    }
+
+    .control {
+      padding: 14px 20px;
+      border-radius: 13px;
+      font-weight: 950;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .draw {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .correct {
+      background: var(--success-green);
+      color: #fff;
+    }
+
+    .control:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: flex-end;
+    }
+
+    .menu-btn {
+      background: #e0e0e0;
+      color: var(--dark-charcoal);
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebox {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      color: var(--dark-charcoal);
+      display: none;
+      margin-top: 6px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .sidebox.open {
+      display: block;
+    }
+
+    .sidebox h3 {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      color: #777;
+      margin: 0 0 10px;
+    }
+
+    .kv {
+      display: grid;
+      gap: 7px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .kv b {
+      color: var(--dark-charcoal);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,4,10,0.75);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(650px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: #fff;
+      border: 2px solid var(--primary-blue);
+      border-radius: 23px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      color: var(--dark-charcoal);
+    }
+
+    .modal h2 {
+      margin-top: 0;
+      font-size: 22px;
+      color: var(--primary-blue);
+    }
+
+    .modal p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .source-grid {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .source-card {
+      padding: 13px 14px;
+      border: 1px solid #ddd;
+      border-radius: 13px;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--dark-charcoal);
+    }
+
+    .source-card small {
+      display: block;
+      color: #777;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .final {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .final-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      color: var(--dark-charcoal);
+    }
+
+    .final-row:first-child {
+      background: rgba(255,159,67,0.25);
+      border: 1px solid rgba(255,159,67,0.55);
+    }
+
+    .count-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      background: rgba(43,88,118,0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .count-overlay.show {
+      display: flex;
+    }
+
+    .count-number {
+      font-size: clamp(70px, 14vw, 140px);
+      font-weight: 1000;
+      color: var(--accent-orange);
+      text-shadow: 0 0 45px rgba(255,159,67,0.55);
+      animation: countPop 0.7s ease;
+    }
+
+    @keyframes countPop {
+      0% { opacity: 0; transform: scale(0.55); }
+      40% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      background: #fff;
+      color: var(--dark-charcoal);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      transition: 0.2s;
+      z-index: 60;
+      white-space: nowrap;
+      border: 1px solid #ccc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal .btn {
+      margin-top: 4px;
+      min-height: 44px;
+    }
+
+    /* High contrast theme */
+    @media (prefers-contrast: more) {
+      :root {
+        --line: rgba(0,0,0,0.35);
+      }
+      .btn {
+        border: 2px solid #000;
+      }
+      .team.active {
+        outline: 2px solid #000;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .score-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .setup {
+        grid-template-columns: 1fr;
+      }
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .game-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .turn {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+      .scorebox {
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 10px;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .score-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .team-row {
+        grid-template-columns: 1fr;
+      }
+      .colors {
+        justify-content: flex-start;
+      }
+      .display {
+        min-height: 360px;
+        padding: 20px;
+      }
+      .q {
+        font-size: 24px;
+      }
+      .timer {
+        width: 150px;
+        height: 150px;
+      }
+      .timer svg {
+        width: 150px;
+        height: 150px;
+      }
+      .score {
+        font-size: 24px;
+      }
+      .brand {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pill {
+        white-space: normal;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .control {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    /* Focus outlines */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="GEMZ Bible Game">
+    <div class="brand">
+      <div class="logo" aria-label="GEMZ logo">
+        <div class="gem" aria-hidden="true">G</div>
+        <div class="logo-text">GEM<span class="logo-z">Z</span></div>
+      </div>
+      <div class="pill">Bible Game</div>
+    </div>
+
+    <!-- Start screen -->
+    <section id="start" class="screen active panel" aria-labelledby="start-title">
+      <div class="hero">
+        <div class="big" aria-hidden="true">✨</div>
+        <h1 id="start-title">GEM<span>Z</span></h1>
+        <p>
+          This game is not produced, sponsored, or endorsed by Jehovah’s Witnesses or jw.org. Bible quotations and references are linked to jw.org for personal study.
+        </p>
+      </div>
+
+      <div class="features" aria-label="Game features">
+        <div class="feature">
+          <b>1 / 2 / 3 POINTS</b>
+          <small>Clear card value on every turn.</small>
+        </div>
+        <div class="feature">
+          <b>DESCRIBE / ACT</b>
+          <small>Fast party-game challenges.</small>
+        </div>
+        <div class="feature">
+          <b>AUTO TURN ROTATION</b>
+          <small>Score, pass, rotate and go.</small>
+        </div>
+        <div class="feature">
+          <b>JW.ORG SOURCES</b>
+          <small>Every card has a source link.</small>
+        </div>
+      </div>
+
+      <div class="setup">
+        <div class="box" aria-labelledby="team-setup-title">
+          <h2 id="team-setup-title">Team setup</h2>
+          <label for="count">Number of teams</label>
+          <select id="count" aria-label="Number of teams" onchange="teamSetup()">
+            <option value="2">2 teams</option>
+            <option value="3">3 teams</option>
+            <option value="4" selected>4 teams</option>
+            <option value="5">5 teams</option>
+          </select>
+          <div id="teams" aria-live="polite"></div>
+
+          <label for="modeSelect" style="margin-top:12px;">Game mode</label>
+          <select id="modeSelect" aria-label="Game mode">
+            <option value="mixed">Easy mixed mode</option>
+            <option value="knowledge">Bible knowledge</option>
+            <option value="quote">Bible quotations</option>
+            <option value="describe">Describe the Bible character or object</option>
+            <option value="action">Act it out</option>
+            <option value="family">Family worship mode</option>
+            <option value="youth">Youth mode</option>
+            <option value="advanced">Advanced mode</option>
+          </select>
+
+          <label for="roundsInput" style="margin-top:12px;">Number of rounds</label>
+          <input id="roundsInput" type="number" min="1" max="20" value="3" aria-label="Number of rounds" />
+
+          <label for="cardsPerRoundInput" style="margin-top:12px;">Cards per round</label>
+          <input id="cardsPerRoundInput" type="number" min="1" max="50" value="5" aria-label="Cards per round" />
+        </div>
+
+        <div class="box" aria-labelledby="timer-settings-title">
+          <h2 id="timer-settings-title">Round timer</h2>
+          <label for="time">Time per card</label>
+          <select id="time" aria-label="Time per card">
+            <option value="30">30 seconds (Fast)</option>
+            <option value="45">45 seconds (Quick)</option>
+            <option value="60" selected>60 seconds (Classic)</option>
+            <option value="90">90 seconds (Relaxed)</option>
+          </select>
+
+          <div class="stats" aria-label="Deck statistics">
+            <div class="stat">
+              <b id="statCards">0</b>
+              <small>cards</small>
+            </div>
+            <div class="stat">
+              <b>25</b>
+              <small>teams max</small>
+            </div>
+            <div class="stat">
+              <b>jw.org</b>
+              <small>sources</small>
+            </div>
+          </div>
+
+          <button class="btn primary" style="width:100%; margin-top:15px;" onclick="startGame()" aria-label="Start game">
+            Start Game
+          </button>
+
+          <div style="margin-top:10px;">
+            <button class="btn secondary" style="width:100%;" onclick="openSources()" aria-label="Browse jw.org sources">
+              Browse jw.org sources
+            </button>
+          </div>
+
+          <div class="policy" aria-labelledby="source-policy-title">
+            <h2 id="source-policy-title" style="font-size:13px; margin:12px 0 6px;">Source policy</h2>
+            <p>
+              The deck is stored inside this HTML file, so the game itself needs no internet connection.
+              Card sources point to jw.org material, using the New World Translation and related publications.
+              Source links open only when you choose to browse them.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        GEMZ standalone HTML • no external libraries • Web Audio for sound effects
+      </div>
+    </section>
+
+    <!-- Game screen -->
+    <section id="game" class="screen panel" aria-labelledby="game-title">
+      <div class="play">
+        <div class="game-top" aria-live="polite">
+          <div id="leftScore" class="scorebox" aria-label="Team A score">
+            <div class="tn" id="leftName" style="color:var(--primary-blue)">Team A</div>
+            <div class="score" id="leftPoints">0</div>
+          </div>
+
+          <div class="turn" aria-live="polite">
+            <small>Current turn</small>
+            <b id="turnName">Team A</b>
+          </div>
+
+          <div id="rightScore" class="scorebox" style="text-align:right;" aria-label="Team B score">
+            <div class="tn" id="rightName" style="color:var(--primary-blue)">Team B</div>
+            <div class="score" id="rightPoints">0</div>
+          </div>
+        </div>
+
+        <div id="scoreStrip" class="score-strip" aria-live="polite"></div>
+
+        <div class="turn-banner" aria-live="polite">
+          <small>Hand the device to</small>
+          <b id="turnBanner">Team A</b>
+        </div>
+
+        <div class="timer-wrap" aria-label="Round timer">
+          <div id="timer" class="timer" aria-live="assertive">
+            <svg viewBox="0 0 190 190">
+              <circle class="track" cx="95" cy="95" r="80"></circle>
+              <circle id="prog" class="prog" cx="95" cy="95" r="80"></circle>
+            </svg>
+            <div class="timer-core">
+              <div>
+                <div id="num" class="num">60</div>
+                <div class="secs">seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="display" class="display" aria-live="polite" aria-atomic="true">
+          <div class="cat">READY</div>
+          <div class="q">Press “Draw Next Card” to begin the turn.</div>
+          <div class="answer-note">Answer shown automatically. Correct scores the card. Pass moves to the next question.</div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Game controls">
+          <button id="draw" class="btn control draw" onclick="drawCard()" aria-label="Draw next card" disabled>
+            Draw Next Card
+          </button>
+          <button id="yes" class="btn control correct" onclick="scoreCard(true)" aria-label="Correct" disabled>
+            Correct
+          </button>
+        </div>
+
+        <div class="footer-note" style="margin-top:10px;">
+          Built for pass-and-play family worship nights, gatherings and Bible-game sessions.
+        </div>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="Side controls">
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false" aria-controls="sideMenu">
+        ⋮
+      </button>
+      <div id="sideMenu" class="sidebox" role="region" aria-label="Menu options">
+        <h3>Options</h3>
+        <div class="kv">
+          <button class="btn secondary" style="width:100%; margin-bottom:6px;" onclick="openSources()" aria-label="Open jw.org sources">
+            jw.org Sources
+          </button>
+          <button class="btn secondary" style="width:100%;" onclick="openHelp()" aria-label="Quick controls help">
+            Quick controls
+          </button>
+          <button class="btn danger" style="width:100%; margin-top:8px;" onclick="newGame()" aria-label="Start a new game">
+            New Game
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal background -->
+  <div id="modalBg" class="modal-bg" onclick="modalBackdrop(event)" aria-hidden="true">
+    <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Countdown overlay -->
+  <div id="countOverlay" class="count-overlay" aria-hidden="true">
+    <div id="countNumber" class="count-number">3</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // -----------------------------
+    // Deck version and data schema
+    // -----------------------------
+    const DECK_VERSION = "1.0.0";
+
+    const DECK = [
+      {
+        id: "bible-001",
+        mode: "trivia",
+        category: "Bible Knowledge",
+        prompt: "Who built an ark at Jehovah’s command?",
+        answer: "Noah",
+        acceptedAnswers: ["Noah"],
+        hint: "Genesis 6:13-22",
+        reference: "Genesis 6:13-22",
+        sourceTitle: "Genesis 6",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        points: 1
+      },
+      {
+        id: "bible-002",
+        mode: "trivia",
+        category: "Bible Knowledge",
+        prompt: "Who became the first human?",
+        answer: "Adam",
+        acceptedAnswers: ["Adam"],
+        hint: "Genesis 2:7",
+        reference: "Genesis 2:7",
+        sourceTitle: "Genesis 2",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        points: 1
+      },
+      {
+        id: "bible-003",
+        mode: "trivia",
+        category: "Bible Knowledge",
+        prompt: "Who was the first woman?",
+        answer: "Eve",
+        acceptedAnswers: ["Eve"],
+        hint: "Genesis 2:22",
+        reference: "Genesis 2:22",
+        sourceTitle: "Genesis 2",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        points: 1
+      },
+      {
+        id: "quote-001",
+        mode: "quote",
+        category: "Bible Quotation",
+        prompt: "Complete: “For God loved the world so much that he gave his only-begotten Son, so that everyone exercising faith in him might not be destroyed but have ____.”",
+        answer: "everlasting life",
+        acceptedAnswers: ["everlasting life", "everlasting life."],
+        hint: "John 3:16",
+        reference: "John 3:16",
+        sourceTitle: "John 3",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        points: 2
+      },
+      {
+        id: "desc-001",
+        mode: "describe",
+        category: "Bible Describe",
+        prompt: "Describe this Bible character without using the forbidden words. Get your team to guess.",
+        answer: "Noah",
+        acceptedAnswers: ["Noah"],
+        hint: "Genesis 6–9",
+        reference: "Genesis 6–9",
+        sourceTitle: "Noah",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        forbiddenWords: ["ark", "flood", "animals", "rainbow"],
+        points: 2
+      },
+      {
+        id: "act-001",
+        mode: "action",
+        category: "Bible Action",
+        prompt: "ACT IT OUT (no words). Get your team to guess.",
+        answer: "David faces Goliath",
+        acceptedAnswers: ["David faces Goliath", "David and Goliath"],
+        hint: "1 Samuel 17:40-50",
+        reference: "1 Samuel 17:40-50",
+        sourceTitle: "1 Samuel 17",
+        sourceUrl: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/",
+        points: 2
+      }
+    ];
+
+    const SOURCES = [
+      {
+        name: "New World Translation — Read the Bible Online",
+        url: "https://www.jw.org/en/library/bible/nwt/books/"
+      },
+      {
+        name: "New World Translation — Table of the Books of the Bible",
+        url: "https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/"
+      },
+      {
+        name: "Insight on the Scriptures",
+        url: "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/"
+      }
+    ];
+
+    // -----------------------------
+    // Game state
+    // -----------------------------
+    let teams = [];
+    let turn = 0;
+    let used = new Set();
+    let card = null;
+    let timerFrame = null;
+    let roundEnd = 0;
+    let totalTime = 60;
+    let lastSecond = -1;
+    let gameLocked = false;
+    let audioCtx = null;
+    let toastTimer = null;
+    let paused = false;
+    let pauseStart = 0;
+    let pauseAccumulated = 0;
+
+    let currentRound = 1;
+    let totalRounds = 3;
+    let cardsPerRound = 5;
+    let cardsPlayedInRound = 0;
+    let selectedMode = "mixed";
+
+    let scoreHistory = [];
+
+    // -----------------------------
+    // Utilities
+    // -----------------------------
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m =>
+        m === "&" ? "&amp;" :
+        m === "<" ? "&lt;" :
+        m === ">" ? "&gt;" :
+        m === '"' ? "&quot;" : "&#39;"
+      );
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        // Audio may be unsupported; continue silently.
+      }
+    }
+
+    function tone(type) {
+      if (!audioCtx) return;
+      const map = {
+        start: [520, 0.10, "sine", 0.045],
+        count: [520, 0.08, "sine", 0.035],
+        tick: [760, 0.07, "square", 0.040],
+        warn: [520, 0.09, "square", 0.050, 760, 0.14, "sine", 0.045],
+        correct: [620, 0.10, "sine", 0.055, 820, 0.16, "sine", 0.055],
+        pass: [300, 0.09, "triangle", 0.045, 220, 0.15, "triangle", 0.035],
+        wrong: [180, 0.16, "sawtooth", 0.045, 110, 0.20, "triangle", 0.04],
+        end: [320, 0.14, "sine", 0.04, 220, 0.18, "triangle", 0.04, 140, 0.25, "sawtooth", 0.035],
+        finish: [520, 0.12, "sine", 0.04, 660, 0.13, "sine", 0.045, 840, 0.24, "sine", 0.05]
+      };
+      const seq = map[type];
+      if (!seq) return;
+      const now = audioCtx.currentTime;
+      let t = now;
+      for (let i = 0; i < seq.length; i += 4) {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = seq[i + 2];
+        o.frequency.setValueAtTime(seq[i], t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(seq[i + 3], t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + seq[i + 1] + 0.02);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(t);
+        o.stop(t + seq[i + 1] + 0.02);
+        t += seq[i + 1] + 0.07;
+      }
+    }
+
+    // -----------------------------
+    // Team setup UI
+    // -----------------------------
+    const COLORS = ["#60a5fa", "#f472b6", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"];
+
+    function colorFor(i) {
+      return COLORS[i % COLORS.length];
+    }
+
+    function teamSetup() {
+      const n = parseInt(document.getElementById("count").value, 10) || 4;
+      let out = "";
+      for (let i = 0; i < n; i++) {
+        const defaultName = "Team " + String.fromCharCode(65 + i);
+        const colorOptions = COLORS.map((c, j) =>
+          `<button type="button" class="dot ${j === 0 ? "sel" : ""}" data-c="${c}"
+             style="background:${c}" aria-label="Choose color"
+             onclick="pickColor(${i}, this)"></button>`
+        ).join("");
+        out += `
+          <div class="team-row">
+            <input id="teamName${i}" maxlength="22" value="${esc(defaultName)}"
+              aria-label="Team ${i + 1} name" />
+            <div class="colors" id="colors${i}">${colorOptions}</div>
+          </div>
+        `;
+      }
+      document.getElementById("teams").innerHTML = out;
+    }
+
+    function pickColor(teamIndex, el) {
+      const container = document.getElementById(`colors${teamIndex}`);
+      container.querySelectorAll(".dot").forEach(x => x.classList.remove("sel"));
+      el.classList.add("sel");
+    }
+
+    function chosenColor(teamIndex) {
+      return document.querySelector(`#colors${teamIndex} .sel`)?.dataset.c || colorFor(teamIndex);
+    }
+
+    // -----------------------------
+    // Game flow
+    // -----------------------------
+    function startGame() {
+      ensureAudio();
+      tone("start");
+
+      const n = parseInt(document.getElementById("count").value, 10) || 4;
+      const seenColors = new Set();
+      teams = [];
+
+      for (let i = 0; i < n; i++) {
+        const name = (document.getElementById(`teamName${i}`)?.value.trim() || `Team ${String.fromCharCode(65 + i)}`);
+        const color = chosenColor(i);
+        if (seenColors.has(color)) {
+          showToast("Choose a different colour for each team.");
+          return;
+        }
+        seenColors.add(color);
+        teams.push({ name, color, score: 0 });
+      }
+
+      totalRounds = parseInt(document.getElementById("roundsInput").value, 10) || 3;
+      cardsPerRound = parseInt(document.getElementById("cardsPerRoundInput").value, 10) || 5;
+      totalTime = parseInt(document.getElementById("time").value, 10) || 60;
+      selectedMode = document.getElementById("modeSelect").value || "mixed";
+
+      currentRound = 1;
+      cardsPlayedInRound = 0;
+      used.clear();
+      turn = 0;
+      card = null;
+      gameLocked = false;
+      paused = false;
+      pauseAccumulated = 0;
+      scoreHistory = [];
+
+      document.getElementById("start").classList.remove("active");
+      document.getElementById("game").classList.add("active");
+
+      updateUI();
+      resetRound();
+      saveGameState();
+    }
+
+    function updateUI() {
+      const a = teams[0];
+      const b = teams[1] || null;
+
+      document.getElementById("leftName").textContent = a?.name || "";
+      document.getElementById("leftName").style.color = a?.color || "var(--primary-blue)";
+      document.getElementById("leftPoints").textContent = a?.score ?? 0;
+
+      if (b) {
+        document.getElementById("rightName").textContent = b.name;
+        document.getElementById("rightName").style.color = b.color;
+        document.getElementById("rightPoints").textContent = b.score;
+      } else {
+        document.getElementById("rightName").textContent = "";
+        document.getElementById("rightPoints").textContent = "";
+      }
+
+      document.getElementById("turnName").textContent = teams[turn]?.name || "";
+      document.getElementById("turnBanner").textContent = teams[turn]?.name || "";
+
+      const strip = document.getElementById("scoreStrip");
+      strip.innerHTML = teams.map((t, i) => `
+        <div class="team ${i === turn ? "active" : ""}" aria-current="${i === turn ? 'true' : 'false'}">
+          <div class="team-head">
+            <div class="team-left">
+              <span class="mini" style="background:${t.color}" aria-hidden="true"></span>
+              <span class="team-name">${esc(t.name)}</span>
+            </div>
+            <span class="team-score">${t.score}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("statCards").textContent = DECK.length;
+    }
+
+    function setTimerVisual(seconds, fraction) {
+      const numEl = document.getElementById("num");
+      const prog = document.getElementById("prog");
+      const timerEl = document.getElementById("timer");
+
+      numEl.textContent = Math.max(0, seconds);
+
+      const C = 2 * Math.PI * 80;
+      prog.style.strokeDasharray = C.toFixed(3);
+      prog.style.strokeDashoffset = (C * (1 - Math.max(0, Math.min(1, fraction)))).toFixed(3);
+
+      timerEl.classList.toggle("warning", seconds <= 10);
+    }
+
+    function resetRound() {
+      cancelAnimationFrame(timerFrame);
+      gameLocked = false;
+      card = null;
+      lastSecond = -1;
+      paused = false;
+      pauseStart = 0;
+      pauseAccumulated = 0;
+
+      setTimerVisual(totalTime, 1);
+      const display = document.getElementById("display");
+      display.innerHTML = `
+        <div class="cat">READY</div>
+        <div class="q">Press “Draw Next Card” to begin the turn.</div>
+        <div class="answer-note">Answer shown automatically. Correct scores the card. Pass moves to the next question.</div>
+      `;
+
+      document.getElementById("draw").disabled = (used.size >= DECK.length);
+      document.getElementById("yes").disabled = true;
+
+      updateUI();
     }
 
     function drawCard() {
-        ensureSoundEnabled();
-        playSound(soundStart);
+      if (gameLocked || used.size >= DECK.length) return;
 
-        const availableIndices = gameDeck
-            .map((_, index) => index)
-            .filter(index => !usedCardIndices.includes(index));
+      ensureAudio();
+      tone("count");
+      gameLocked = true;
 
-        if (availableIndices.length === 0) {
-            cardDisplayEl.innerHTML = `
-                <div class="card-category">All Cards Used</div>
-                <div class="card-content">Reset the game to play again.</div>
-            `;
-            btnDraw.disabled = true;
-            btnReveal.style.display = "none";
-            btnCorrect.disabled = true;
-            btnWrong.disabled = true;
-            return;
-        }
+      let pool = DECK.map((c, idx) => ({ card: c, idx }));
+      if (selectedMode !== "mixed") {
+        pool = pool.filter(x => {
+          const m = x.card.mode;
+          if (selectedMode === "knowledge") return m === "trivia";
+          if (selectedMode === "quote") return m === "quote";
+          if (selectedMode === "describe") return m === "describe";
+          if (selectedMode === "action") return m === "action";
+          if (selectedMode === "family") return [ "trivia", "describe" ].includes(m);
+          if (selectedMode === "youth") return [ "trivia", "action" ].includes(m);
+          if (selectedMode === "advanced") return [ "trivia", "quote", "describe" ].includes(m);
+          return true;
+        });
+      }
 
-        currentCardIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
-        usedCardIndices.push(currentCardIndex);
-        const card = gameDeck[currentCardIndex];
+      const available = pool.filter(x => !used.has(x.idx));
+      if (available.length === 0) {
+        endMatch();
+        return;
+      }
 
-        currentCardPoints = card.type.includes("3pt") ? 3 : 1;
+      const choice = available[Math.floor(Math.random() * available.length)];
+      used.add(choice.idx);
+      card = choice.card;
 
-        let html = `<div class="card-category">${card.type}</div>
-                    <div class="card-content">${card.content}</div>`;
+      startPreCountdown();
+      scoreHistory = [];
+    }
 
-        if (card.taboo) {
-            html += `<ul class="taboo-list">`;
-            card.taboo.forEach(word => {
-                html += `<li>${word}</li>`;
-            });
-            html += `</ul>`;
-        }
+    function startPreCountdown() {
+      const nums = [3, 2, 1];
+      const overlay = document.getElementById("countOverlay");
+      const out = document.getElementById("countNumber");
+      overlay.classList.add("show");
 
-        if (card.answer) {
-            html += `<div class="answer-box" id="answerBox">${card.answer}</div>`;
-            btnReveal.style.display = "block";
+      let i = 0;
+      function step() {
+        if (i < nums.length) {
+          out.textContent = nums[i];
+          tone("count");
+          out.style.animation = "none";
+          void out.offsetWidth;
+          out.style.animation = "countPop .7s ease";
+          i++;
+          setTimeout(step, 700);
         } else {
-            btnReveal.style.display = "none";
+          out.textContent = "GO";
+          tone("start");
+          setTimeout(() => {
+            overlay.classList.remove("show");
+            gameLocked = false;
+            document.getElementById("draw").disabled = true;
+            document.getElementById("yes").disabled = false;
+            renderCard(card);
+            startTimer();
+          }, 340);
         }
+      }
+      step();
+    }
 
-        cardDisplayEl.innerHTML = html;
-        btnCorrect.disabled = false;
-        btnWrong.disabled = false;
-        btnDraw.disabled = true;
+    function renderCard(c) {
+      const topic =
+        c.category === "Bible Quotation" ? "Bible Quotes" :
+        c.category === "Bible Describe" ? "Bible Describe" :
+        c.category === "Bible Action" ? "Bible Action" : "Bible Knowledge";
 
-        startTimer();
+      const forbiddenHtml = (c.forbiddenWords && c.forbiddenWords.length)
+        ? `<div class="forbidden">${c.forbiddenWords.map(x => `<span>${esc(x)}</span>`).join("")}</div>`
+        : "";
+
+      const display = document.getElementById("display");
+      display.innerHTML = `
+        <div class="card-in">
+          <div class="cat">${esc(c.category)}</div>
+          <div class="topic">${esc(topic)}</div>
+          <div class="pts">${c.points} POINT${c.points === 1 ? "" : "S"}</div>
+          <div class="q">${esc(c.prompt)}</div>
+          ${forbiddenHtml}
+          <div class="ans">Answer: ${esc(c.answer)}</div>
+          <div class="hint"><b>Hint:</b> ${esc(c.hint)}</div>
+          <div class="source">
+            Source: <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceTitle)}</a>
+            <br />
+            Reference: ${esc(c.reference)}
+          </div>
+          <div class="answer-note">Answer shown automatically. No reveal button.</div>
+        </div>
+      `;
     }
 
     function startTimer() {
-        let timeLeft = 60;
-        timerEl.textContent = timeLeft;
-        timerEl.classList.remove('time-low');
+      cancelAnimationFrame(timerFrame);
+      roundEnd = performance.now() + totalTime * 1000;
+      lastSecond = totalTime;
+      paused = false;
+      pauseStart = 0;
+      pauseAccumulated = 0;
 
-        clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-            timeLeft--;
-            timerEl.textContent = timeLeft;
+      function tick() {
+        const now = performance.now();
+        const effectiveNow = paused ? pauseStart : now;
+        const ms = Math.max(0, roundEnd - effectiveNow - pauseAccumulated);
+        const seconds = Math.ceil(ms / 1000);
+        const fraction = ms / (totalTime * 1000);
 
-            if (timeLeft <= 10) {
-                timerEl.classList.add('time-low');
-            }
-
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                playSound(soundTimeUp);
-                handleScore(false);
-            }
-        }, 1000);
-    }
-
-    function revealAnswer() {
-        const answerBox = document.getElementById('answerBox');
-        if (answerBox) {
-            answerBox.style.display = "block";
+        if (seconds !== lastSecond) {
+          lastSecond = seconds;
+          if (seconds <= 10 && seconds > 0) {
+            tone("tick");
+          }
+          if (seconds === 10) {
+            tone("warn");
+          }
+          setTimerVisual(seconds, fraction);
         }
+
+        if (ms <= 0) {
+          timerFrame = null;
+          tone("end");
+          scoreCard(false, true);
+          return;
+        }
+
+        timerFrame = requestAnimationFrame(tick);
+      }
+
+      timerFrame = requestAnimationFrame(tick);
     }
 
-    function handleScore(isCorrect) {
-        clearInterval(timerInterval);
-        timerEl.classList.remove('time-low');
+    function endRound() {
+      if (currentRound >= totalRounds || used.size >= DECK.length) {
+        endMatch();
+        return;
+      }
+      currentRound++;
+      cardsPlayedInRound = 0;
+      showToast(`Round ${currentRound} starting`);
+      resetRound();
+      saveGameState();
+    }
 
-        if (isCorrect) {
-            playSound(soundCorrect);
-            gameContainer.classList.add('flash-success');
-            setTimeout(() => gameContainer.classList.remove('flash-success'), 600);
+    function scoreCard(ok, timeout = false) {
+      if (!card || gameLocked) return;
 
-            if (isTeamATurn) {
-                scoreA += currentCardPoints;
-                const scoreEl = document.getElementById('scoreA');
-                scoreEl.innerHTML = `<span class="score-pop">${scoreA}</span>`;
-            } else {
-                scoreB += currentCardPoints;
-                const scoreEl = document.getElementById('scoreB');
-                scoreEl.innerHTML = `<span class="score-pop">${scoreB}</span>`;
-            }
+      gameLocked = true;
+      cancelAnimationFrame(timerFrame);
+      document.getElementById("yes").disabled = true;
+
+      if (ok) {
+        tone("correct");
+        teams[turn].score += card.points;
+        showToast(`${card.points} point${card.points === 1 ? "" : "s"} for ${teams[turn].name}`);
+        scoreHistory.push({ teamIndex: turn, points: card.points, type: "correct" });
+      } else {
+        tone(timeout ? "end" : "pass");
+        showToast(timeout ? "Time’s up — moving to the next question" : "Passed — next question");
+        scoreHistory.push({ teamIndex: turn, points: 0, type: "pass" });
+      }
+
+      cardsPlayedInRound++;
+
+      setTimeout(() => {
+        turn = (turn + 1) % teams.length;
+
+        if (cardsPlayedInRound >= cardsPerRound) {
+          endRound();
+          return;
+        }
+
+        if (used.size >= DECK.length) {
+          endMatch();
+          return;
+        }
+
+        resetRound();
+        saveGameState();
+      }, timeout ? 900 : 650);
+    }
+
+    function endMatch() {
+      cancelAnimationFrame(timerFrame);
+      tone("finish");
+
+      const ranked = [...teams].sort((a, b) => b.score - a.score);
+      const top = ranked[0]?.score ?? 0;
+      const leaders = ranked.filter(t => t.score === top);
+      const title = leaders.length === 1 ? "Match Complete" : "Match Complete — Tie";
+
+      const rows = ranked.map(t => `
+        <div class="final-row">
+          <span>
+            <span class="mini" style="display:inline-block; background:${t.color}; vertical-align:middle; margin-right:7px;"></span>
+            ${esc(t.name)}
+          </span>
+          <b>${t.score}</b>
+        </div>
+      `).join("");
+
+      openModal(`
+        <div style="font-size:45px; text-align:center;">🏆</div>
+        <h2>${title}</h2>
+        <p>All planned rounds have been completed.</p>
+        <div class="final">${rows}</div>
+        <button class="btn primary" onclick="location.reload()">New Game</button>
+      `);
+
+      clearGameState();
+    }
+
+    // -----------------------------
+    // Modals
+    // -----------------------------
+    function openSources() {
+      const sourceCards = SOURCES.map(s => `
+        <a class="source-card" href="${esc(s.url)}" target="_blank" rel="noopener">
+          <div>
+            <b>${esc(s.name)}</b>
+            <small>Open jw.org sources</small>
+          </div>
+          <span>↗</span>
+        </a>
+      `).join("");
+
+      openModal(`
+        <h2>jw.org Source Browser</h2>
+        <p>
+          The game deck is stored locally for offline play. These are the jw.org source families used by GEMZ.
+          Always verify each card against the exact page you cite (chapter, article, or section).
+        </p>
+        <div class="source-grid">${sourceCards}</div>
+        <button class="btn primary" onclick="closeModal()">Close</button>
+      `);
+      toggleMenu(false);
+    }
+
+    function openHelp() {
+      openModal(`
+        <h2>Quick controls</h2>
+        <p>
+          <b>Space</b> — draw the next card<br />
+          <b>1</b> — Correct<br />
+          <b>S</b> — jw.org Sources
+        </p>
+        <p>
+          The answer is visible automatically. “Correct” scores the card. “Pass” skips it and advances to the next question.
+          The timer rotates to the next team after every result.
+        </p>
+        <button class="btn primary" onclick="closeModal()">Close</button>
+      `);
+      toggleMenu(false);
+    }
+
+    function openModal(content) {
+      const modal = document.getElementById("modal");
+      modal.innerHTML = content;
+      document.getElementById("modalBg").classList.add("show");
+      document.getElementById("modalBg").setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").classList.remove("show");
+      document.getElementById("modalBg").setAttribute("aria-hidden", "true");
+    }
+
+    function modalBackdrop(e) {
+      if (e.target.id === "modalBg") {
+        closeModal();
+      }
+    }
+
+    function newGame() {
+      openModal(`
+        <h2>Start a new game?</h2>
+        <p>This returns to team setup and clears the current match.</p>
+        <button class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn primary" onclick="location.reload()">New Game</button>
+      `);
+      toggleMenu(false);
+    }
+
+    function toggleMenu(forceState) {
+      const menu = document.getElementById("sideMenu");
+      const btn = document.querySelector(".menu-btn");
+      const isOpen = menu.classList.contains("open");
+      const newState = typeof forceState === "boolean" ? forceState : !isOpen;
+
+      if (newState) {
+        menu.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    // -----------------------------
+    // Keyboard
+    // -----------------------------
+    document.addEventListener("keydown", e => {
+      const gameActive = document.getElementById("game").classList.contains("active");
+      const modalOpen = document.getElementById("modalBg").classList.contains("show");
+      if (!gameActive || modalOpen) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!document.getElementById("draw").disabled) {
+          drawCard();
+        }
+      } else if (e.key === "1") {
+        if (!document.getElementById("yes").disabled) {
+          scoreCard(true);
+        }
+      } else if (e.key.toLowerCase() === "s") {
+        openSources();
+      }
+    });
+
+    // -----------------------------
+    // Local storage (resume game)
+    // -----------------------------
+    function saveGameState() {
+      const state = {
+        deckVersion: DECK_VERSION,
+        teams,
+        turn,
+        used: Array.from(used),
+        currentRound,
+        totalRounds,
+        cardsPerRound,
+        cardsPlayedInRound,
+        selectedMode,
+        totalTime
+      };
+      try {
+        localStorage.setItem("gemzState", JSON.stringify(state));
+      } catch (e) {
+        // Storage may be unavailable; ignore.
+      }
+    }
+
+    function loadGameState() {
+      try {
+        const raw = localStorage.getItem("gemzState");
+        if (!raw) return null;
+        const state = JSON.parse(raw);
+        if (state.deckVersion !== DECK_VERSION) return null;
+        return state;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearGameState() {
+      try {
+        localStorage.removeItem("gemzState");
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function tryResumeGame() {
+      const state = loadGameState();
+      if (!state) return false;
+
+      teams = state.teams || [];
+      turn = state.turn || 0;
+      used = new Set(state.used || []);
+      currentRound = state.currentRound || 1;
+      totalRounds = state.totalRounds || 3;
+      cardsPerRound = state.cardsPerRound || 5;
+      cardsPlayedInRound = state.cardsPlayedInRound || 0;
+      selectedMode = state.selectedMode || "mixed";
+      totalTime = state.totalTime || 60;
+
+      document.getElementById("start").classList.remove("active");
+      document.getElementById("game").classList.add("active");
+
+      updateUI();
+      resetRound();
+      showToast("Game resumed");
+      return true;
+    }
+
+    // -----------------------------
+    // Init
+    // -----------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      teamSetup();
+      document.getElementById("statCards").textContent = DECK.length;
+
+      const resumed = tryResumeGame();
+      if (!resumed) {
+        // Stay on start screen
+      }
+    });
+
+    // -----------------------------
+    // Basic deck validation (console)
+    // -----------------------------
+    function validateDeck() {
+      const ids = new Set();
+      const validModes = new Set(["trivia", "quote", "describe", "action"]);
+      const errors = [];
+
+      DECK.forEach((c, i) => {
+        if (!c.id || ids.has(c.id)) {
+          errors.push(`Card ${i}: duplicate or missing id`);
         } else {
-            playSound(soundWrong);
-            gameContainer.classList.add('shake-fail');
-            setTimeout(() => gameContainer.classList.remove('shake-fail'), 500);
+          ids.add(c.id);
         }
 
-        setTimeout(endTurn, 800);
-    }
+        if (!c.prompt) errors.push(`Card ${c.id}: missing prompt`);
+        if (!c.answer) errors.push(`Card ${c.id}: missing answer`);
+        if (!c.reference) errors.push(`Card ${c.id}: missing reference`);
+        if (!c.sourceUrl) errors.push(`Card ${c.id}: missing sourceUrl`);
+        if (!c.sourceTitle) errors.push(`Card ${c.id}: missing sourceTitle`);
+        if (!c.category) errors.push(`Card ${c.id}: missing category`);
+        if (!validModes.has(c.mode)) errors.push(`Card ${c.id}: invalid mode "${c.mode}"`);
+        if (![1,2,3].includes(c.points)) errors.push(`Card ${c.id}: points must be 1, 2, or 3`);
+        if (!c.sourceUrl.startsWith("https://")) errors.push(`Card ${c.id}: sourceUrl must use HTTPS`);
 
-    function endTurn() {
-        isTeamATurn = !isTeamATurn;
-        document.getElementById('currentTeam').textContent = isTeamATurn ? "Team A" : "Team B";
-        cardDisplayEl.innerHTML = `<div class="card-category">Next Turn</div> <div class="card-content">Hand the device to the next team and press Draw!</div>`;
-        btnDraw.disabled = false;
-        btnReveal.style.display = "none";
-        btnCorrect.disabled = true;
-        btnWrong.disabled = true;
-        timerEl.textContent = "60";
-    }
-
-    function resetGame() {
-        if(confirm("Are you sure you want to reset the current game scores?")) {
-            clearInterval(timerInterval);
-            scoreA = 0;
-            scoreB = 0;
-            isTeamATurn = true;
-            usedCardIndices = [];
-            currentCardIndex = -1;
-            document.getElementById('scoreA').textContent = "0";
-            document.getElementById('scoreB').textContent = "0";
-            document.getElementById('currentTeam').textContent = "Team A";
-            timerEl.textContent = "60";
-            timerEl.classList.remove('time-low');
-            cardDisplayEl.innerHTML = `<div class="card-category">Ready?</div> <div class="card-content">Press "Draw Next Card" to start your turn!</div>`;
-            btnDraw.disabled = false;
-            btnReveal.style.display = "none";
-            btnCorrect.disabled = true;
-            btnWrong.disabled = true;
+        if (c.mode === "describe") {
+          if (!c.forbiddenWords || c.forbiddenWords.length < 3) {
+            errors.push(`Card ${c.id}: describe cards need at least 3 forbidden words`);
+          }
+          const ansLower = (c.answer || "").toLowerCase();
+          if ((c.forbiddenWords || []).some(w => w.toLowerCase() === ansLower)) {
+            errors.push(`Card ${c.id}: answer appears in forbiddenWords`);
+          }
         }
-    }
-</script>
 
+        if (c.prompt && c.answer) {
+          const p = c.prompt.toLowerCase();
+          const a = c.answer.toLowerCase();
+          if (a && p.includes(a) && a.length > 3) {
+            errors.push(`Card ${c.id}: prompt may contain the answer`);
+          }
+        }
+      });
+
+      if (errors.length === 0) {
+        console.log("Deck validation: OK");
+      } else {
+        console.warn("Deck validation errors:", errors);
+      }
+      return errors;
+    }
+
+    validateDeck();
+  </script>
 </body>
 </html>
