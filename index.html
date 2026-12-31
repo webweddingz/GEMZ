@@ -56,6 +56,47 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
 @media (max-width:900px){.setup{grid-template-columns:1fr}.game-top{grid-template-columns:1fr 1fr}.turn{grid-column:1/-1;grid-row:1}}
 @media (max-width:650px){body{padding:9px}.app{width:100%}.start,.game{padding:14px}.features{grid-template-columns:1fr}.team-row{grid-template-columns:1fr}.colors{justify-content:flex-start}.score-strip{grid-template-columns:repeat(2,1fr)}.display{min-height:360px;padding:20px}.q{font-size:25px}.timer,.timer svg{width:150px;height:150px}.controls{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;width:100%;margin:12px 0 0}.control{flex:none;max-width:none;min-width:0;width:100%;min-height:48px;padding:8px 6px;font-size:clamp(11px,3.2vw,13px);line-height:1.15;white-space:normal}.tn{font-size:clamp(22px,7vw,32px)}.turn b,.turn-banner b{font-size:clamp(22px,7vw,30px)}.team-name{font-size:17px}}
 </style>
+
+<style>
+.round-progress{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--dark-charcoal)}
+.round-progress-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.round-progress-head strong{color:var(--primary-blue);font-size:14px}
+.round-progress-head span{font-size:11px;color:var(--muted)}
+.round-teams{display:flex;gap:7px;flex-wrap:wrap}
+.round-team{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:#f3f5f7;border:1px solid var(--line);font-size:11px;font-weight:850;color:var(--dark-charcoal)}
+.round-team.played{background:rgba(46,204,113,.13);border-color:rgba(46,204,113,.45);color:#176b3a}
+.round-team.current{outline:2px solid var(--accent-orange);background:#fff3e6}
+.round-team .mini{width:8px;height:8px}
+.source-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--dark-charcoal);text-decoration:none;margin:8px 0}
+.source-card:hover{background:#f2f6fa;border-color:var(--primary-blue)}
+.source-card small{font-size:11px;font-weight:900;color:var(--primary-blue);white-space:nowrap}
+.card-source{margin-top:13px}
+.fix-panel{margin:12px 0;padding:12px;border:1px dashed rgba(43,88,118,.35);border-radius:14px;background:rgba(43,88,118,.04)}
+.fix-panel p{margin:0 0 8px;font-size:12px}
+.fix-action{padding:7px 10px;min-height:34px;font-size:11px;border-radius:9px}
+.paradise-banner{position:relative;overflow:hidden;text-align:center;padding:22px 14px;border-radius:19px;background:radial-gradient(circle at 50% 0,#fff4cf 0,#ffe6a7 30%,#f5c76b 72%,#d99b2e 100%);color:#252013;margin:4px 0 16px;animation:paradiseGlow 2.8s ease-in-out infinite}
+.paradise-banner:after{content:'✦  ✧  ✦  ✧  ✦  ✧  ✦';position:absolute;inset:10px 0 auto;color:#fff9d8;font-size:20px;letter-spacing:12px;opacity:.7;animation:starsDrift 5s linear infinite;pointer-events:none}
+.paradise-kicker{font-size:10px;letter-spacing:.22em;font-weight:1000;text-transform:uppercase}
+.paradise-banner h2{font-size:clamp(25px,6vw,42px)!important;letter-spacing:.03em;margin:8px 0!important;color:#3a2c0d!important;text-shadow:0 2px 0 rgba(255,255,255,.4)}
+.paradise-banner p{margin:0;color:#463612;font-weight:950;font-size:16px}
+@keyframes paradiseGlow{50%{box-shadow:0 0 35px rgba(245,199,107,.55);transform:translateY(-2px)}}
+@keyframes starsDrift{50%{transform:translateX(10px);opacity:1}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:14px 0}
+.podium-slot{min-width:0;text-align:center;padding:12px 7px 10px;border-radius:13px 13px 8px 8px;background:#fff;border:1px solid var(--line);color:var(--dark-charcoal)}
+.podium-slot.first{min-height:125px;background:linear-gradient(180deg,#fff4cb,#f5d47e);border-color:#d5a52b}
+.podium-slot.second{min-height:105px;background:linear-gradient(180deg,#f6f8fb,#d9e0e8)}
+.podium-slot.third{min-height:88px;background:linear-gradient(180deg,#fff0df,#e7c0a0)}
+.podium-medal{font-size:23px}.podium-rank{font-size:9px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.podium-name{font-size:clamp(11px,2vw,14px);font-weight:950;overflow-wrap:anywhere;margin-top:5px}.podium-points{font-size:20px;font-weight:1000;margin-top:4px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stats-tile{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:center}
+.stats-tile strong{display:block;font-size:23px;color:var(--primary-blue)}.stats-tile small{font-size:10px;color:var(--muted)}
+.stats-table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:12px;overflow:hidden}
+.stats-table th,.stats-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}
+.stats-table th{background:#edf2f6;color:var(--primary-blue);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:520px){.round-progress-head{align-items:flex-start}.round-team{font-size:10px}.podium{gap:5px}.podium-slot{padding:10px 4px}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-table th,.stats-table td{padding:8px 5px;font-size:10px}}
+</style>
+
 </head>
 <body>
 <div class="app" role="application" aria-label="GEMZ💎">
@@ -73,7 +114,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
       <div class="box">
         <h2>Team setup</h2>
         <label for="count">Number of teams</label>
-        <select id="count" aria-label="Number of teams" onchange="teamSetup()">
+        <select id="count" aria-label="Number of teams" onchange="teamSetup();updateCardAvailability()">
           <option value="2" selected>2 teams</option>
           <option value="3">3 teams</option>
           <option value="4">4 teams</option>
@@ -83,7 +124,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
         <div id="teams" aria-live="polite"></div>
 
         <label for="modeSelect" style="margin-top:12px">Game mode</label>
-        <select id="modeSelect" aria-label="Game mode">
+        <select id="modeSelect" aria-label="Game mode" onchange="updateCardAvailability()">
           <option value="mixed" selected>Easy mixed mode</option>
           <option value="knowledge">Bible knowledge</option>
           <option value="quote">Bible quotations</option>
@@ -95,7 +136,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
         </select>
 
         <label for="difficultySelect" style="margin-top:12px">Difficulty</label>
-        <select id="difficultySelect" aria-label="Difficulty">
+        <select id="difficultySelect" aria-label="Difficulty" onchange="updateCardAvailability()">
           <option value="all" selected>All difficulties</option>
           <option value="easy">Easy</option>
           <option value="medium">Medium</option>
@@ -103,7 +144,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
         </select>
 
         <label for="roundsInput" style="margin-top:12px">Rounds (each team gets a 60-second turn)</label>
-        <select id="roundsInput" aria-label="Number of rounds">
+        <select id="roundsInput" aria-label="Number of rounds" onchange="updateCardAvailability()">
           <option value="1">1 round</option>
           <option value="2" selected>2 rounds</option>
           <option value="3">3 rounds</option>
@@ -122,6 +163,8 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
           <div class="stat"><b id="statTeams">2</b><small>teams</small></div>
         </div>
         <button class="btn primary" style="width:100%;margin-top:15px" onclick="startGame()">Start Game</button>
+        <button id="resumeBtn" class="btn secondary" style="width:100%;margin-top:8px;display:none" onclick="resumeSavedGame()">↻ Resume saved match</button>
+        <div id="cardAvailability" class="setup-note" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -134,6 +177,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
     </div>
     <div id="scoreStrip" class="score-strip" aria-live="polite"></div>
     <div class="turn-banner" aria-live="polite"><small>Current team</small><b id="turnBanner">Team A</b></div>
+    <div id="roundProgress" class="round-progress" aria-live="polite"></div>
     <div class="timer-wrap" aria-label="60-second team timer"><div id="timer" class="timer"><svg viewBox="0 0 190 190"><circle class="track" cx="95" cy="95" r="80"></circle><circle id="prog" class="prog" cx="95" cy="95" r="80"></circle></svg><div class="timer-core"><div><div id="num" class="num">60</div><div class="secs">seconds</div></div></div></div></div>
     <div id="display" class="display" aria-live="polite" aria-atomic="true"></div>
     <div class="controls" role="group" aria-label="Game controls">
@@ -166,7 +210,7 @@ body.high-contrast{--primary-blue:#12344a;--secondary-purple:#241f46;--dark-char
 </style>
 
 <script>
-const DECK_VERSION = "4.1.0";
+const DECK_VERSION = "5.0.0";
 const TURN_TIME = 60;
 const DECK = [
   {
@@ -267,8 +311,8 @@ const DECK = [
     "reference": "Genesis 5:23-24",
     "sourceTitle": "Genesis 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/5/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -420,8 +464,8 @@ const DECK = [
     "reference": "Genesis 49:10",
     "sourceTitle": "Genesis 49 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/49/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -437,8 +481,8 @@ const DECK = [
     "reference": "Genesis 41:25-32",
     "sourceTitle": "Genesis 41 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/41/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -607,8 +651,8 @@ const DECK = [
     "reference": "Judges 7:7",
     "sourceTitle": "Judges 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/7/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -692,8 +736,8 @@ const DECK = [
     "reference": "1 Samuel 18:1",
     "sourceTitle": "1 Samuel 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/18/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -726,8 +770,8 @@ const DECK = [
     "reference": "1 Samuel 17:40,49",
     "sourceTitle": "1 Samuel 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/17/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -777,8 +821,8 @@ const DECK = [
     "reference": "1 Kings 6:1",
     "sourceTitle": "1 Kings 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/6/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -794,8 +838,8 @@ const DECK = [
     "reference": "1 Kings 18:20-39",
     "sourceTitle": "1 Kings 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/18/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -845,8 +889,8 @@ const DECK = [
     "reference": "2 Kings 20:20",
     "sourceTitle": "2 Kings 20 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-kings/20/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -862,8 +906,8 @@ const DECK = [
     "reference": "2 Kings 22:8",
     "sourceTitle": "2 Kings 22 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-kings/22/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -913,8 +957,8 @@ const DECK = [
     "reference": "Daniel 1:6-7",
     "sourceTitle": "Daniel 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/daniel/1/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -998,8 +1042,8 @@ const DECK = [
     "reference": "Micah 5:2",
     "sourceTitle": "Micah 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/micah/5/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1032,8 +1076,8 @@ const DECK = [
     "reference": "Ezra 7:10",
     "sourceTitle": "Ezra 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ezra/7/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1049,8 +1093,8 @@ const DECK = [
     "reference": "Psalm book headings and NWT table",
     "sourceTitle": "Psalm — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1066,8 +1110,8 @@ const DECK = [
     "reference": "Psalm 150; NWT Bible contents",
     "sourceTitle": "Psalm 150 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/150/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1083,8 +1127,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1134,8 +1178,8 @@ const DECK = [
     "reference": " — Bible-reading guidance",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1202,8 +1246,8 @@ const DECK = [
     "reference": "Matthew 3:1-3",
     "sourceTitle": "Matthew 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/3/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1253,8 +1297,8 @@ const DECK = [
     "reference": "Matthew 3:13",
     "sourceTitle": "Matthew 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/3/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1270,8 +1314,8 @@ const DECK = [
     "reference": "Matthew 3:13-17",
     "sourceTitle": "Matthew 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/3/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1304,8 +1348,8 @@ const DECK = [
     "reference": "John 2:1-11",
     "sourceTitle": "John 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/2/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1338,8 +1382,8 @@ const DECK = [
     "reference": "Matthew 9:9",
     "sourceTitle": "Matthew 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/9/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1372,8 +1416,8 @@ const DECK = [
     "reference": "James 1:1",
     "sourceTitle": "James 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/james/1/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1389,8 +1433,8 @@ const DECK = [
     "reference": "Matthew 26:14-16",
     "sourceTitle": "Matthew 26 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/26/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1440,8 +1484,8 @@ const DECK = [
     "reference": "Matthew 27:11-26",
     "sourceTitle": "Matthew 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/27/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1474,8 +1518,8 @@ const DECK = [
     "reference": "John 20:11-18",
     "sourceTitle": "John 20 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/20/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1491,8 +1535,8 @@ const DECK = [
     "reference": "Acts 1:3",
     "sourceTitle": "Acts 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/1/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1508,8 +1552,8 @@ const DECK = [
     "reference": "Luke 24:50-51; Acts 1:9-12",
     "sourceTitle": "Luke 24 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/24/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1542,8 +1586,8 @@ const DECK = [
     "reference": "Acts 7:54-60",
     "sourceTitle": "Acts 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/7/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1559,8 +1603,8 @@ const DECK = [
     "reference": "Acts 9:1-18",
     "sourceTitle": "Acts 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/9/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1576,8 +1620,8 @@ const DECK = [
     "reference": "Acts 27:1-2",
     "sourceTitle": "Acts 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/27/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1593,8 +1637,8 @@ const DECK = [
     "reference": "Acts 28:1",
     "sourceTitle": "Acts 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/28/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1610,8 +1654,8 @@ const DECK = [
     "reference": "Acts 13:2-3",
     "sourceTitle": "Acts 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/13/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1661,8 +1705,8 @@ const DECK = [
     "reference": "Acts 18:24-26",
     "sourceTitle": "Acts 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/18/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1678,8 +1722,8 @@ const DECK = [
     "reference": "Acts 18:24-26",
     "sourceTitle": "Acts 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/18/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1695,8 +1739,8 @@ const DECK = [
     "reference": "Acts 10:1",
     "sourceTitle": "Acts 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/10/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1712,8 +1756,8 @@ const DECK = [
     "reference": "Acts 28:7",
     "sourceTitle": "Acts 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/28/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1746,8 +1790,8 @@ const DECK = [
     "reference": "Revelation 1:1, 9",
     "sourceTitle": "Revelation 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/revelation/1/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1763,8 +1807,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1780,8 +1824,8 @@ const DECK = [
     "reference": "1 Corinthians 15:26",
     "sourceTitle": "1 Corinthians 15 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-corinthians/15/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1797,8 +1841,8 @@ const DECK = [
     "reference": "John 5:28-29",
     "sourceTitle": "John 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/5/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1814,8 +1858,8 @@ const DECK = [
     "reference": "Matthew 6:9-13",
     "sourceTitle": "Matthew 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/6/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1831,8 +1875,8 @@ const DECK = [
     "reference": "Matthew 22:37-39",
     "sourceTitle": "Matthew 22 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/22/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1848,8 +1892,8 @@ const DECK = [
     "reference": "Matthew 22:37",
     "sourceTitle": "Matthew 22 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/22/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1865,8 +1909,8 @@ const DECK = [
     "reference": "Galatians 5:22",
     "sourceTitle": "Galatians 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/galatians/5/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -1882,8 +1926,8 @@ const DECK = [
     "reference": "John 3:16",
     "sourceTitle": "John 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/3/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1916,8 +1960,8 @@ const DECK = [
     "reference": "Matthew 5:13-16",
     "sourceTitle": "Matthew 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/5/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -1967,8 +2011,8 @@ const DECK = [
     "reference": "Matthew 13:31-32",
     "sourceTitle": "Matthew 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/13/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2001,8 +2045,8 @@ const DECK = [
     "reference": "Matthew 14:17-21",
     "sourceTitle": "Matthew 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2018,8 +2062,8 @@ const DECK = [
     "reference": "Matthew 15:34-38",
     "sourceTitle": "Matthew 15 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/15/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2035,8 +2079,8 @@ const DECK = [
     "reference": "Matthew 14:28-31",
     "sourceTitle": "Matthew 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2137,8 +2181,8 @@ const DECK = [
     "reference": "Matthew 20:20-21",
     "sourceTitle": "Matthew 20 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/20/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2154,8 +2198,8 @@ const DECK = [
     "reference": "John 1:45-49; 21:2",
     "sourceTitle": "John 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2222,8 +2266,8 @@ const DECK = [
     "reference": "Luke 10:38-42",
     "sourceTitle": "Luke 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/10/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2239,8 +2283,8 @@ const DECK = [
     "reference": "John 12:1-3",
     "sourceTitle": "John 12 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/12/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2256,8 +2300,8 @@ const DECK = [
     "reference": "Matthew 8:5-10",
     "sourceTitle": "Matthew 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/8/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2273,8 +2317,8 @@ const DECK = [
     "reference": "John 9:6-7",
     "sourceTitle": "John 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/9/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2290,8 +2334,8 @@ const DECK = [
     "reference": "John 8:6-8",
     "sourceTitle": "John 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/8/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2324,8 +2368,8 @@ const DECK = [
     "reference": "Matthew 21:12-13",
     "sourceTitle": "Matthew 21 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/21/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2341,8 +2385,8 @@ const DECK = [
     "reference": "Luke 22:19-20",
     "sourceTitle": "Luke 22 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/22/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2392,8 +2436,8 @@ const DECK = [
     "reference": "Luke 23:26",
     "sourceTitle": "Luke 23 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/23/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2409,8 +2453,8 @@ const DECK = [
     "reference": "Matthew 27:57-60",
     "sourceTitle": "Matthew 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/27/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2426,8 +2470,8 @@ const DECK = [
     "reference": "John 4:7-9",
     "sourceTitle": "John 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2460,8 +2504,8 @@ const DECK = [
     "reference": "Mark 4:35",
     "sourceTitle": "Mark 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/mark/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2494,8 +2538,8 @@ const DECK = [
     "reference": "Acts 11:26",
     "sourceTitle": "Acts 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2545,8 +2589,8 @@ const DECK = [
     "reference": "Acts 16:25-26",
     "sourceTitle": "Acts 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2562,8 +2606,8 @@ const DECK = [
     "reference": "Acts 16:30",
     "sourceTitle": "Acts 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2596,8 +2640,8 @@ const DECK = [
     "reference": "Acts 8:34-38",
     "sourceTitle": "Acts 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/8/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2630,8 +2674,8 @@ const DECK = [
     "reference": "Acts 17:10-11",
     "sourceTitle": "Acts 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/17/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2732,8 +2776,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2749,8 +2793,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2783,8 +2827,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2800,8 +2844,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2817,8 +2861,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2834,8 +2878,8 @@ const DECK = [
     "reference": "Colossians 4:14",
     "sourceTitle": "Colossians 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/colossians/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2885,8 +2929,8 @@ const DECK = [
     "reference": "Philemon 1",
     "sourceTitle": "Philemon 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/philemon/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -2902,8 +2946,8 @@ const DECK = [
     "reference": "James 1:1",
     "sourceTitle": "James 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/james/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -2936,8 +2980,8 @@ const DECK = [
     "reference": "1 John 1:1; 2 John 1; 3 John 1",
     "sourceTitle": "1 John 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-john/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -3157,8 +3201,8 @@ const DECK = [
     "reference": "Daniel 4:10-17",
     "sourceTitle": "Daniel 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/daniel/4/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3174,8 +3218,8 @@ const DECK = [
     "reference": "NWT Bible contents",
     "sourceTitle": "New World Translation — Bible books",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3191,8 +3235,8 @@ const DECK = [
     "reference": "Job 1:8; 2:3",
     "sourceTitle": "Job 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/job/1/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3225,8 +3269,8 @@ const DECK = [
     "reference": "Genesis 8:20",
     "sourceTitle": "Genesis 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/8/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3242,8 +3286,8 @@ const DECK = [
     "reference": "Genesis 9:12-13",
     "sourceTitle": "Genesis 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/9/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3293,8 +3337,8 @@ const DECK = [
     "reference": "Genesis 32:28",
     "sourceTitle": "Genesis 32 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/32/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3327,8 +3371,8 @@ const DECK = [
     "reference": "Exodus 7:9-10",
     "sourceTitle": "Exodus 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/7/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3344,8 +3388,8 @@ const DECK = [
     "reference": "Exodus 16:4, 15",
     "sourceTitle": "Exodus 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/16/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3412,8 +3456,8 @@ const DECK = [
     "reference": "Exodus 19:18-20",
     "sourceTitle": "Exodus 19 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/19/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3446,8 +3490,8 @@ const DECK = [
     "reference": "Exodus 32:15-16",
     "sourceTitle": "Exodus 32 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/32/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -3497,13 +3541,13 @@ const DECK = [
     "reference": "Genesis 2–3",
     "sourceTitle": "Genesis 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/2/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "Eve",
       "garden",
       "first man"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-197",
@@ -3518,13 +3562,13 @@ const DECK = [
     "reference": "Genesis 2–3",
     "sourceTitle": "Genesis 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/2/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "Adam",
       "garden",
       "woman"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-198",
@@ -3539,13 +3583,13 @@ const DECK = [
     "reference": "Genesis 4",
     "sourceTitle": "Genesis 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/4/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-199",
@@ -3560,13 +3604,13 @@ const DECK = [
     "reference": "Genesis 4",
     "sourceTitle": "Genesis 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/4/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-200",
@@ -3581,13 +3625,13 @@ const DECK = [
     "reference": "Genesis 4–5",
     "sourceTitle": "Genesis 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/4/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-201",
@@ -3602,13 +3646,13 @@ const DECK = [
     "reference": "Genesis 5:21-24",
     "sourceTitle": "Genesis 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/5/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-202",
@@ -3623,13 +3667,13 @@ const DECK = [
     "reference": "Genesis 6–9",
     "sourceTitle": "Genesis 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/6/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "ark",
       "flood",
       "animals"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-203",
@@ -3644,13 +3688,13 @@ const DECK = [
     "reference": "Genesis 9–11",
     "sourceTitle": "Genesis 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/9/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-204",
@@ -3665,13 +3709,13 @@ const DECK = [
     "reference": "Genesis 9",
     "sourceTitle": "Genesis 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/9/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-205",
@@ -3707,13 +3751,13 @@ const DECK = [
     "reference": "Genesis 11:27-32",
     "sourceTitle": "Genesis 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/11/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-207",
@@ -3749,13 +3793,13 @@ const DECK = [
     "reference": "Genesis 17–23",
     "sourceTitle": "Genesis 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/17/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-209",
@@ -3770,13 +3814,13 @@ const DECK = [
     "reference": "Genesis 13–19",
     "sourceTitle": "Genesis 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/13/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-210",
@@ -3791,13 +3835,13 @@ const DECK = [
     "reference": "Genesis 16",
     "sourceTitle": "Genesis 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/16/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-211",
@@ -3833,13 +3877,13 @@ const DECK = [
     "reference": "Genesis 21–28",
     "sourceTitle": "Genesis 21 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/21/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-213",
@@ -3875,13 +3919,13 @@ const DECK = [
     "reference": "Genesis 25–36",
     "sourceTitle": "Genesis 25 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/25/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-215",
@@ -3896,13 +3940,13 @@ const DECK = [
     "reference": "Genesis 25–50",
     "sourceTitle": "Genesis 25 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/25/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-216",
@@ -3938,13 +3982,13 @@ const DECK = [
     "reference": "Genesis 29–30",
     "sourceTitle": "Genesis 29 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/29/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-218",
@@ -4001,13 +4045,13 @@ const DECK = [
     "reference": "Genesis 37–49",
     "sourceTitle": "Genesis 37 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/37/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-221",
@@ -4022,13 +4066,13 @@ const DECK = [
     "reference": "Genesis 38",
     "sourceTitle": "Genesis 38 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/38/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-222",
@@ -4085,13 +4129,13 @@ const DECK = [
     "reference": "Exodus–Deuteronomy",
     "sourceTitle": "Exodus — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "Pharaoh",
       "Egypt",
       "staff"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-225",
@@ -4148,13 +4192,13 @@ const DECK = [
     "reference": "Exodus 2–4",
     "sourceTitle": "Exodus 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/2/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-228",
@@ -4274,13 +4318,13 @@ const DECK = [
     "reference": "Judges 3",
     "sourceTitle": "Judges 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/3/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-234",
@@ -4379,13 +4423,13 @@ const DECK = [
     "reference": "Judges 9",
     "sourceTitle": "Judges 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/9/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-239",
@@ -4400,13 +4444,13 @@ const DECK = [
     "reference": "Judges 10:1-2",
     "sourceTitle": "Judges 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/10/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-240",
@@ -4421,13 +4465,13 @@ const DECK = [
     "reference": "Judges 10:3-5",
     "sourceTitle": "Judges 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/10/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-241",
@@ -4442,13 +4486,13 @@ const DECK = [
     "reference": "Judges 11–12",
     "sourceTitle": "Judges 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/11/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-242",
@@ -4505,13 +4549,13 @@ const DECK = [
     "reference": "Ruth",
     "sourceTitle": "Ruth — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ruth/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "Naomi",
       "Boaz",
       "Moab"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-245",
@@ -4547,13 +4591,13 @@ const DECK = [
     "reference": "Ruth",
     "sourceTitle": "Ruth — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ruth/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-247",
@@ -4610,13 +4654,13 @@ const DECK = [
     "reference": "1 Samuel 9–31",
     "sourceTitle": "1 Samuel 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/9/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-250",
@@ -4631,13 +4675,13 @@ const DECK = [
     "reference": "1 Samuel 13–31",
     "sourceTitle": "1 Samuel 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/13/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-251",
@@ -4694,13 +4738,13 @@ const DECK = [
     "reference": "2 Samuel 11–12",
     "sourceTitle": "2 Samuel 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-samuel/11/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-254",
@@ -4736,13 +4780,13 @@ const DECK = [
     "reference": "1 Kings 12",
     "sourceTitle": "1 Kings 12 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/12/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-256",
@@ -4757,13 +4801,13 @@ const DECK = [
     "reference": "1 Kings 11–14",
     "sourceTitle": "1 Kings 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/11/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-257",
@@ -4820,13 +4864,13 @@ const DECK = [
     "reference": "1 Kings 16–22",
     "sourceTitle": "1 Kings 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/16/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-260",
@@ -4862,13 +4906,13 @@ const DECK = [
     "reference": "2 Kings 9–10",
     "sourceTitle": "2 Kings 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-kings/9/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-262",
@@ -4883,13 +4927,13 @@ const DECK = [
     "reference": "2 Kings 18–20",
     "sourceTitle": "2 Kings 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-kings/18/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-263",
@@ -4946,13 +4990,13 @@ const DECK = [
     "reference": "Jeremiah",
     "sourceTitle": "Jeremiah — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/jeremiah/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-266",
@@ -5009,13 +5053,13 @@ const DECK = [
     "reference": "Daniel 1; 3",
     "sourceTitle": "Daniel 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/daniel/1/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-269",
@@ -5093,13 +5137,13 @@ const DECK = [
     "reference": "Esther",
     "sourceTitle": "Esther — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/esther/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-273",
@@ -5114,13 +5158,13 @@ const DECK = [
     "reference": "Ezra",
     "sourceTitle": "Ezra — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ezra/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-274",
@@ -5135,13 +5179,13 @@ const DECK = [
     "reference": "Nehemiah",
     "sourceTitle": "Nehemiah — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/nehemiah/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "wall",
       "Jerusalem",
       "cupbearer"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-275",
@@ -5156,13 +5200,13 @@ const DECK = [
     "reference": "Job",
     "sourceTitle": "Job — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/job/",
-    "points": 2,
+    "points": 1,
     "forbiddenWords": [
       "name",
       "Bible",
       "person"
     ],
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "card-276",
@@ -5177,8 +5221,8 @@ const DECK = [
     "reference": "Jonah",
     "sourceTitle": "Jonah — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/jonah/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5194,8 +5238,8 @@ const DECK = [
     "reference": "Hosea",
     "sourceTitle": "Hosea — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/hosea/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5211,8 +5255,8 @@ const DECK = [
     "reference": "Amos",
     "sourceTitle": "Amos — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/amos/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5228,8 +5272,8 @@ const DECK = [
     "reference": "Isaiah",
     "sourceTitle": "Isaiah — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/isaiah/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5245,8 +5289,8 @@ const DECK = [
     "reference": "Micah",
     "sourceTitle": "Micah — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/micah/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5262,8 +5306,8 @@ const DECK = [
     "reference": "Haggai",
     "sourceTitle": "Haggai — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/haggai/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5296,8 +5340,8 @@ const DECK = [
     "reference": "Malachi",
     "sourceTitle": "Malachi — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/malachi/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5313,8 +5357,8 @@ const DECK = [
     "reference": "Matthew 3; Mark 1; Luke 3; John 1",
     "sourceTitle": "Matthew 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/3/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5330,8 +5374,8 @@ const DECK = [
     "reference": "Luke 1–2",
     "sourceTitle": "Luke 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5347,8 +5391,8 @@ const DECK = [
     "reference": "Matthew 1–2",
     "sourceTitle": "Matthew 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5364,8 +5408,8 @@ const DECK = [
     "reference": "Matthew–John",
     "sourceTitle": "Matthew — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5381,8 +5425,8 @@ const DECK = [
     "reference": "Gospels; Acts",
     "sourceTitle": "Insight on the Scriptures — Peter",
     "sourceUrl": "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5398,8 +5442,8 @@ const DECK = [
     "reference": "Matthew 4:18-20; John 1:40-42",
     "sourceTitle": "Matthew 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5415,8 +5459,8 @@ const DECK = [
     "reference": "Matthew 4:21-22",
     "sourceTitle": "Matthew 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5432,8 +5476,8 @@ const DECK = [
     "reference": "Matthew 4:21-22",
     "sourceTitle": "Matthew 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5449,8 +5493,8 @@ const DECK = [
     "reference": "Matthew 9:9",
     "sourceTitle": "Matthew 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/9/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5466,8 +5510,8 @@ const DECK = [
     "reference": "John 20",
     "sourceTitle": "John 20 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/20/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5483,8 +5527,8 @@ const DECK = [
     "reference": "John 1; Acts 6–8",
     "sourceTitle": "John 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5534,8 +5578,8 @@ const DECK = [
     "reference": "Matthew 10:3",
     "sourceTitle": "Matthew 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/10/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5568,8 +5612,8 @@ const DECK = [
     "reference": "Luke 6:15",
     "sourceTitle": "Luke 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/6/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5585,8 +5629,8 @@ const DECK = [
     "reference": "Matthew 26–27",
     "sourceTitle": "Matthew 26 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/26/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5636,8 +5680,8 @@ const DECK = [
     "reference": "Luke 10; John 11–12",
     "sourceTitle": "Luke 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/10/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5653,8 +5697,8 @@ const DECK = [
     "reference": "Luke 10; John 11–12",
     "sourceTitle": "Luke 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/10/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5670,8 +5714,8 @@ const DECK = [
     "reference": "John 11–12",
     "sourceTitle": "John 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5687,8 +5731,8 @@ const DECK = [
     "reference": "Matthew 27; Mark 15; Luke 23; John 19",
     "sourceTitle": "Matthew 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/27/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5704,8 +5748,8 @@ const DECK = [
     "reference": "Matthew 27:32",
     "sourceTitle": "Matthew 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/27/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5721,8 +5765,8 @@ const DECK = [
     "reference": "Matthew 27; John 18–19",
     "sourceTitle": "Matthew 27 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/27/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5738,8 +5782,8 @@ const DECK = [
     "reference": "Matthew 14; Luke 23",
     "sourceTitle": "Matthew 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -5755,8 +5799,8 @@ const DECK = [
     "reference": "Acts 6–7",
     "sourceTitle": "Acts 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/6/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5772,8 +5816,8 @@ const DECK = [
     "reference": "Acts; letters",
     "sourceTitle": "Acts — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5806,8 +5850,8 @@ const DECK = [
     "reference": "Acts 15–18",
     "sourceTitle": "Acts 15 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/15/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5823,8 +5867,8 @@ const DECK = [
     "reference": "Acts 16; 1–2 Timothy",
     "sourceTitle": "Acts 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5840,8 +5884,8 @@ const DECK = [
     "reference": "Titus",
     "sourceTitle": "Titus — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/titus/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5857,8 +5901,8 @@ const DECK = [
     "reference": "Acts 16",
     "sourceTitle": "Acts 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5874,8 +5918,8 @@ const DECK = [
     "reference": "Acts 18",
     "sourceTitle": "Acts 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/18/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5942,8 +5986,8 @@ const DECK = [
     "reference": "Acts 9:36-43",
     "sourceTitle": "Acts 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/9/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5976,8 +6020,8 @@ const DECK = [
     "reference": "Genesis 2–3",
     "sourceTitle": "Genesis 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/2/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -5993,8 +6037,8 @@ const DECK = [
     "reference": "Genesis 8:4",
     "sourceTitle": "Genesis 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/8/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6010,8 +6054,8 @@ const DECK = [
     "reference": "Genesis 11:1-9",
     "sourceTitle": "Genesis 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6027,8 +6071,8 @@ const DECK = [
     "reference": "Genesis 11:28-31",
     "sourceTitle": "Genesis 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6044,8 +6088,8 @@ const DECK = [
     "reference": "Genesis 11:31-32",
     "sourceTitle": "Genesis 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6061,8 +6105,8 @@ const DECK = [
     "reference": "Genesis 12:5",
     "sourceTitle": "Genesis 12 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/12/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6078,8 +6122,8 @@ const DECK = [
     "reference": "Genesis 13:18",
     "sourceTitle": "Genesis 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/13/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6095,8 +6139,8 @@ const DECK = [
     "reference": "Genesis 12:8",
     "sourceTitle": "Genesis 12 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/12/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6129,8 +6173,8 @@ const DECK = [
     "reference": "Genesis 37:17",
     "sourceTitle": "Genesis 37 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/37/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6146,8 +6190,8 @@ const DECK = [
     "reference": "Genesis 12:10; Exodus",
     "sourceTitle": "Genesis 12 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/12/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6163,8 +6207,8 @@ const DECK = [
     "reference": "Exodus 14",
     "sourceTitle": "Exodus 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/14/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6180,8 +6224,8 @@ const DECK = [
     "reference": "Exodus 19",
     "sourceTitle": "Exodus 19 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/19/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6197,8 +6241,8 @@ const DECK = [
     "reference": "Numbers 13–14",
     "sourceTitle": "Numbers 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/numbers/13/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6231,8 +6275,8 @@ const DECK = [
     "reference": "Joshua 7–8",
     "sourceTitle": "Joshua 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joshua/7/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6248,8 +6292,8 @@ const DECK = [
     "reference": "Joshua 9",
     "sourceTitle": "Joshua 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joshua/9/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6265,8 +6309,8 @@ const DECK = [
     "reference": "Joshua 18:1",
     "sourceTitle": "Joshua 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joshua/18/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6282,8 +6326,8 @@ const DECK = [
     "reference": "Joshua 4:19",
     "sourceTitle": "Joshua 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joshua/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6299,8 +6343,8 @@ const DECK = [
     "reference": "1 Samuel 7",
     "sourceTitle": "1 Samuel 7 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/7/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6367,8 +6411,8 @@ const DECK = [
     "reference": "John 2",
     "sourceTitle": "John 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/2/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6418,8 +6462,8 @@ const DECK = [
     "reference": "John 4",
     "sourceTitle": "John 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6452,8 +6496,8 @@ const DECK = [
     "reference": "Matthew 16:13",
     "sourceTitle": "Matthew 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6469,8 +6513,8 @@ const DECK = [
     "reference": "Matthew 3:13",
     "sourceTitle": "Matthew 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/3/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6486,8 +6530,8 @@ const DECK = [
     "reference": "1 Kings 18",
     "sourceTitle": "1 Kings 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/18/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6503,8 +6547,8 @@ const DECK = [
     "reference": "Deuteronomy 34",
     "sourceTitle": "Deuteronomy 34 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/deuteronomy/34/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6520,8 +6564,8 @@ const DECK = [
     "reference": "Psalm 48:2",
     "sourceTitle": "Psalm 48 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/48/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6537,8 +6581,8 @@ const DECK = [
     "reference": "Acts 1:12",
     "sourceTitle": "Acts 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6588,8 +6632,8 @@ const DECK = [
     "reference": "Revelation 1:9",
     "sourceTitle": "Revelation 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/revelation/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6605,8 +6649,8 @@ const DECK = [
     "reference": "Acts 28",
     "sourceTitle": "Acts 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/28/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6690,8 +6734,8 @@ const DECK = [
     "reference": "Acts 17:10",
     "sourceTitle": "Acts 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/17/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6707,8 +6751,8 @@ const DECK = [
     "reference": "Acts 17:16-34",
     "sourceTitle": "Acts 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/17/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6724,8 +6768,8 @@ const DECK = [
     "reference": "Acts 28",
     "sourceTitle": "Acts 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/28/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6775,8 +6819,8 @@ const DECK = [
     "reference": "Acts 9:11",
     "sourceTitle": "Acts 9 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/9/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6843,8 +6887,8 @@ const DECK = [
     "reference": "Esther; Daniel",
     "sourceTitle": "Esther — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/esther/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6860,8 +6904,8 @@ const DECK = [
     "reference": "Daniel 5–6",
     "sourceTitle": "Daniel 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/daniel/5/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6877,8 +6921,8 @@ const DECK = [
     "reference": "Ruth; Numbers",
     "sourceTitle": "Ruth — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ruth/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6894,8 +6938,8 @@ const DECK = [
     "reference": "Genesis 36",
     "sourceTitle": "Genesis 36 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/36/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6928,8 +6972,8 @@ const DECK = [
     "reference": "Matthew 15:21",
     "sourceTitle": "Matthew 15 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/15/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6945,8 +6989,8 @@ const DECK = [
     "reference": "Matthew 15:21",
     "sourceTitle": "Matthew 15 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/15/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -6962,8 +7006,8 @@ const DECK = [
     "reference": "Genesis 6–8",
     "sourceTitle": "Genesis 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/6/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -6996,8 +7040,8 @@ const DECK = [
     "reference": "Genesis 8:20",
     "sourceTitle": "Genesis 8 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/8/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -7030,8 +7074,8 @@ const DECK = [
     "reference": "Exodus 25:10-22",
     "sourceTitle": "Exodus 25 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/25/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7047,8 +7091,8 @@ const DECK = [
     "reference": "Exodus 16",
     "sourceTitle": "Exodus 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -7064,8 +7108,8 @@ const DECK = [
     "reference": "Numbers 21:8-9",
     "sourceTitle": "Numbers 21 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/numbers/21/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7081,8 +7125,8 @@ const DECK = [
     "reference": "Exodus 28",
     "sourceTitle": "Exodus 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/28/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -7098,8 +7142,8 @@ const DECK = [
     "reference": "Exodus 28:30",
     "sourceTitle": "Exodus 28 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/28/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7115,8 +7159,8 @@ const DECK = [
     "reference": "Joshua 6:4-20",
     "sourceTitle": "Joshua 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joshua/6/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7132,8 +7176,8 @@ const DECK = [
     "reference": "1 Samuel 17:40-50",
     "sourceTitle": "1 Samuel 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/17/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -7149,8 +7193,8 @@ const DECK = [
     "reference": "1 Samuel 16:23",
     "sourceTitle": "1 Samuel 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -7217,8 +7261,8 @@ const DECK = [
     "reference": "Exodus 30:1-10",
     "sourceTitle": "Exodus 30 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/30/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7268,8 +7312,8 @@ const DECK = [
     "reference": "Exodus 25:17-22",
     "sourceTitle": "Exodus 25 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/25/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7290,686 +7334,6 @@ const DECK = [
     "forbiddenWords": []
   },
   {
-    "id": "card-401",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Priestly breastpiece",
-    "acceptedAnswers": [
-      "Priestly breastpiece"
-    ],
-    "hint": "Exodus 28:15-30",
-    "reference": "Exodus 28:15-30",
-    "sourceTitle": "Exodus 28 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/28/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-402",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Turban",
-    "acceptedAnswers": [
-      "Turban"
-    ],
-    "hint": "Exodus 28:36-38",
-    "reference": "Exodus 28:36-38",
-    "sourceTitle": "Exodus 28 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/28/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-403",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Stone tablets",
-    "acceptedAnswers": [
-      "Stone tablets"
-    ],
-    "hint": "Exodus 31:18",
-    "reference": "Exodus 31:18",
-    "sourceTitle": "Exodus 31 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/31/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-404",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Staff of Moses",
-    "acceptedAnswers": [
-      "Staff of Moses"
-    ],
-    "hint": "Exodus 4; 14; 17",
-    "reference": "Exodus 4; 14; 17",
-    "sourceTitle": "Exodus 4 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/4/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-405",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Oil jar",
-    "acceptedAnswers": [
-      "Oil jar"
-    ],
-    "hint": "1 Kings 17:10-16",
-    "reference": "1 Kings 17:10-16",
-    "sourceTitle": "1 Kings 17 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/17/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-406",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Flour jar",
-    "acceptedAnswers": [
-      "Flour jar"
-    ],
-    "hint": "1 Kings 17:10-16",
-    "reference": "1 Kings 17:10-16",
-    "sourceTitle": "1 Kings 17 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-kings/17/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-407",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Mustard seed",
-    "acceptedAnswers": [
-      "Mustard seed"
-    ],
-    "hint": "Matthew 13:31-32",
-    "reference": "Matthew 13:31-32",
-    "sourceTitle": "Matthew 13 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/13/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-408",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Denarius",
-    "acceptedAnswers": [
-      "Denarius"
-    ],
-    "hint": "Matthew 22:19-21",
-    "reference": "Matthew 22:19-21",
-    "sourceTitle": "Matthew 22 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/22/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-409",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Talent",
-    "acceptedAnswers": [
-      "Talent"
-    ],
-    "hint": "Matthew 25:14-30",
-    "reference": "Matthew 25:14-30",
-    "sourceTitle": "Matthew 25 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/25/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-410",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Drachma",
-    "acceptedAnswers": [
-      "Drachma"
-    ],
-    "hint": "Luke 15:8-10",
-    "reference": "Luke 15:8-10",
-    "sourceTitle": "Luke 15 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/15/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-411",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Fishing net",
-    "acceptedAnswers": [
-      "Fishing net"
-    ],
-    "hint": "Matthew 4:18-20",
-    "reference": "Matthew 4:18-20",
-    "sourceTitle": "Matthew 4 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/4/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-412",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Boat",
-    "acceptedAnswers": [
-      "Boat"
-    ],
-    "hint": "Mark 4:35-41",
-    "reference": "Mark 4:35-41",
-    "sourceTitle": "Mark 4 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/mark/4/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-413",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Water jar",
-    "acceptedAnswers": [
-      "Water jar"
-    ],
-    "hint": "John 4:7-15",
-    "reference": "John 4:7-15",
-    "sourceTitle": "John 4 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/4/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-414",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Bread",
-    "acceptedAnswers": [
-      "Bread"
-    ],
-    "hint": "Matthew 4:4",
-    "reference": "Matthew 4:4",
-    "sourceTitle": "Matthew 4 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/4/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-415",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Fish",
-    "acceptedAnswers": [
-      "Fish"
-    ],
-    "hint": "Matthew 14:17-21",
-    "reference": "Matthew 14:17-21",
-    "sourceTitle": "Matthew 14 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-416",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Basket",
-    "acceptedAnswers": [
-      "Basket"
-    ],
-    "hint": "Matthew 14:20",
-    "reference": "Matthew 14:20",
-    "sourceTitle": "Matthew 14 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-417",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Wineskin",
-    "acceptedAnswers": [
-      "Wineskin"
-    ],
-    "hint": "Matthew 9:17",
-    "reference": "Matthew 9:17",
-    "sourceTitle": "Matthew 9 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/9/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-418",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Fig tree",
-    "acceptedAnswers": [
-      "Fig tree"
-    ],
-    "hint": "Matthew 21:18-20",
-    "reference": "Matthew 21:18-20",
-    "sourceTitle": "Matthew 21 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/21/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-419",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Sycamore tree",
-    "acceptedAnswers": [
-      "Sycamore tree"
-    ],
-    "hint": "Luke 19:4",
-    "reference": "Luke 19:4",
-    "sourceTitle": "Luke 19 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/19/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-420",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Dove",
-    "acceptedAnswers": [
-      "Dove"
-    ],
-    "hint": "Genesis 8:8-12",
-    "reference": "Genesis 8:8-12",
-    "sourceTitle": "Genesis 8 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/8/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-421",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Raven",
-    "acceptedAnswers": [
-      "Raven"
-    ],
-    "hint": "Genesis 8:7",
-    "reference": "Genesis 8:7",
-    "sourceTitle": "Genesis 8 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/8/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-422",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Lion",
-    "acceptedAnswers": [
-      "Lion"
-    ],
-    "hint": "Daniel 6:16-23",
-    "reference": "Daniel 6:16-23",
-    "sourceTitle": "Daniel 6 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/daniel/6/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-423",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Bear",
-    "acceptedAnswers": [
-      "Bear"
-    ],
-    "hint": "2 Kings 2:23-24",
-    "reference": "2 Kings 2:23-24",
-    "sourceTitle": "2 Kings 2 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-kings/2/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-424",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Locust",
-    "acceptedAnswers": [
-      "Locust"
-    ],
-    "hint": "Joel 1:4",
-    "reference": "Joel 1:4",
-    "sourceTitle": "Joel 1 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/joel/1/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-425",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Lily",
-    "acceptedAnswers": [
-      "Lily"
-    ],
-    "hint": "Matthew 6:28-30",
-    "reference": "Matthew 6:28-30",
-    "sourceTitle": "Matthew 6 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/6/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-426",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Vine",
-    "acceptedAnswers": [
-      "Vine"
-    ],
-    "hint": "John 15:1-5",
-    "reference": "John 15:1-5",
-    "sourceTitle": "John 15 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/15/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-427",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Olive tree",
-    "acceptedAnswers": [
-      "Olive tree"
-    ],
-    "hint": "Romans 11:17-24",
-    "reference": "Romans 11:17-24",
-    "sourceTitle": "Romans 11 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/romans/11/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-428",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Hyssop",
-    "acceptedAnswers": [
-      "Hyssop"
-    ],
-    "hint": "John 19:29",
-    "reference": "John 19:29",
-    "sourceTitle": "John 19 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/19/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-429",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Myrrh",
-    "acceptedAnswers": [
-      "Myrrh"
-    ],
-    "hint": "Matthew 2:11",
-    "reference": "Matthew 2:11",
-    "sourceTitle": "Matthew 2 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/2/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-430",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Frankincense",
-    "acceptedAnswers": [
-      "Frankincense"
-    ],
-    "hint": "Matthew 2:11",
-    "reference": "Matthew 2:11",
-    "sourceTitle": "Matthew 2 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/2/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-431",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Aloes",
-    "acceptedAnswers": [
-      "Aloes"
-    ],
-    "hint": "Psalm 45:8; John 19:39",
-    "reference": "Psalm 45:8; John 19:39",
-    "sourceTitle": "Psalm 45 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/45/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-432",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Cedar",
-    "acceptedAnswers": [
-      "Cedar"
-    ],
-    "hint": "Psalm 92:12; Ezekiel 31",
-    "reference": "Psalm 92:12; Ezekiel 31",
-    "sourceTitle": "Psalm 92 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/92/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-433",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Palm branches",
-    "acceptedAnswers": [
-      "Palm branches"
-    ],
-    "hint": "John 12:12-13",
-    "reference": "John 12:12-13",
-    "sourceTitle": "John 12 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/12/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-434",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Acacia wood",
-    "acceptedAnswers": [
-      "Acacia wood"
-    ],
-    "hint": "Exodus 25:10",
-    "reference": "Exodus 25:10",
-    "sourceTitle": "Exodus 25 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/25/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-435",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Sapphire",
-    "acceptedAnswers": [
-      "Sapphire"
-    ],
-    "hint": "Exodus 24:10",
-    "reference": "Exodus 24:10",
-    "sourceTitle": "Exodus 24 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/24/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-436",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Beryl",
-    "acceptedAnswers": [
-      "Beryl"
-    ],
-    "hint": "Ezekiel 1:26",
-    "reference": "Ezekiel 1:26",
-    "sourceTitle": "Ezekiel 1 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ezekiel/1/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-437",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Pomegranate",
-    "acceptedAnswers": [
-      "Pomegranate"
-    ],
-    "hint": "Exodus 28:33-34",
-    "reference": "Exodus 28:33-34",
-    "sourceTitle": "Exodus 28 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/28/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-438",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Almond rod",
-    "acceptedAnswers": [
-      "Almond rod"
-    ],
-    "hint": "Numbers 17:8",
-    "reference": "Numbers 17:8",
-    "sourceTitle": "Numbers 17 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/numbers/17/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-439",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Passover lamb",
-    "acceptedAnswers": [
-      "Passover lamb"
-    ],
-    "hint": "Exodus 12:3-11",
-    "reference": "Exodus 12:3-11",
-    "sourceTitle": "Exodus 12 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/12/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
-    "id": "card-440",
-    "mode": "action",
-    "category": "Bible Action",
-    "prompt": "ACT IT OUT — no words. Get your team to guess:",
-    "answer": "Unleavened bread",
-    "acceptedAnswers": [
-      "Unleavened bread"
-    ],
-    "hint": "Exodus 12:15",
-    "reference": "Exodus 12:15",
-    "sourceTitle": "Exodus 12 — New World Translation",
-    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/12/",
-    "points": 2,
-    "difficulty": "medium",
-    "forbiddenWords": []
-  },
-  {
     "id": "card-441",
     "mode": "trivia",
     "category": "Bible Knowledge",
@@ -7982,8 +7346,8 @@ const DECK = [
     "reference": "Genesis 14:18-20; Hebrews 7:1",
     "sourceTitle": "Genesis 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/14/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -7999,8 +7363,8 @@ const DECK = [
     "reference": "Numbers 22:28",
     "sourceTitle": "Numbers 22 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/numbers/22/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8016,8 +7380,8 @@ const DECK = [
     "reference": "1 Samuel 16:23",
     "sourceTitle": "1 Samuel 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/16/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8186,8 +7550,8 @@ const DECK = [
     "reference": "Matthew 14:24-25",
     "sourceTitle": "Matthew 14 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/14/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -8322,8 +7686,8 @@ const DECK = [
     "reference": "Acts 18:3",
     "sourceTitle": "Acts 18 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/18/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8339,8 +7703,8 @@ const DECK = [
     "reference": "Luke 23:26",
     "sourceTitle": "Luke 23 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/23/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8374,8 +7738,8 @@ const DECK = [
     "reference": "Genesis 16:13",
     "sourceTitle": "Genesis 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/16/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -8391,8 +7755,8 @@ const DECK = [
     "reference": "John 11:16",
     "sourceTitle": "John 11 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/11/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8408,8 +7772,8 @@ const DECK = [
     "reference": "Mark 3:17",
     "sourceTitle": "Mark 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/mark/3/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -8442,8 +7806,8 @@ const DECK = [
     "reference": "Revelation 1:9",
     "sourceTitle": "Revelation 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/revelation/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8459,8 +7823,8 @@ const DECK = [
     "reference": "Acts 16:14",
     "sourceTitle": "Acts 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/16/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -8493,8 +7857,8 @@ const DECK = [
     "reference": "Acts 13:9",
     "sourceTitle": "Acts 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/13/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8510,8 +7874,8 @@ const DECK = [
     "reference": "2 Timothy 1:5",
     "sourceTitle": "2 Timothy 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-timothy/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8527,8 +7891,8 @@ const DECK = [
     "reference": "2 Timothy 1:5",
     "sourceTitle": "2 Timothy 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-timothy/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8561,8 +7925,8 @@ const DECK = [
     "reference": "Ezekiel 37:1-3",
     "sourceTitle": "Ezekiel 37 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ezekiel/37/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8578,8 +7942,8 @@ const DECK = [
     "reference": "Jonah 1:1-3",
     "sourceTitle": "Jonah 1 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/jonah/1/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8595,8 +7959,8 @@ const DECK = [
     "reference": "Exodus 16:31",
     "sourceTitle": "Exodus 16 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/16/",
-    "points": 1,
-    "difficulty": "easy",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8629,8 +7993,8 @@ const DECK = [
     "reference": "Genesis 41:15-16",
     "sourceTitle": "Genesis 41 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/genesis/41/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8646,8 +8010,8 @@ const DECK = [
     "reference": "Matthew 2:23",
     "sourceTitle": "Matthew 2 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/2/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8680,8 +8044,8 @@ const DECK = [
     "reference": "Luke 19:4",
     "sourceTitle": "Luke 19 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/19/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8698,8 +8062,8 @@ const DECK = [
     "reference": "John 5:2-9",
     "sourceTitle": "John 5 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/5/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8715,8 +8079,8 @@ const DECK = [
     "reference": "Acts 13:7-12",
     "sourceTitle": "Acts 13 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/13/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 2,
+    "difficulty": "medium",
     "forbiddenWords": []
   },
   {
@@ -8732,8 +8096,8 @@ const DECK = [
     "reference": "Judges 6:32",
     "sourceTitle": "Judges 6 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/judges/6/",
-    "points": 3,
-    "difficulty": "advanced",
+    "points": 1,
+    "difficulty": "easy",
     "forbiddenWords": []
   },
   {
@@ -8919,7 +8283,7 @@ const DECK = [
     "reference": "Exodus 3:1-6",
     "sourceTitle": "Exodus 3 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/3/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "Moses",
       "fire",
@@ -8927,7 +8291,7 @@ const DECK = [
       "burn",
       "shoe"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-497",
@@ -8942,7 +8306,7 @@ const DECK = [
     "reference": "Exodus 25:10-22",
     "sourceTitle": "Exodus 25 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/exodus/25/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "ark",
       "covenant",
@@ -8950,7 +8314,7 @@ const DECK = [
       "gold",
       "tablets"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-498",
@@ -8965,7 +8329,7 @@ const DECK = [
     "reference": "Luke 10:30-37",
     "sourceTitle": "Luke 10 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/10/",
-    "points": 2,
+    "points": 3,
     "forbiddenWords": [
       "Samaritan",
       "neighbor",
@@ -8973,7 +8337,7 @@ const DECK = [
       "road",
       "wounds"
     ],
-    "difficulty": "medium"
+    "difficulty": "advanced"
   },
   {
     "id": "card-499",
@@ -8988,8 +8352,8 @@ const DECK = [
     "reference": "Mark 4:35-41",
     "sourceTitle": "Mark 4 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/mark/4/",
-    "points": 2,
-    "difficulty": "medium",
+    "points": 3,
+    "difficulty": "advanced",
     "forbiddenWords": []
   },
   {
@@ -9005,16 +8369,697 @@ const DECK = [
     "reference": "1 Samuel 17:40-50",
     "sourceTitle": "1 Samuel 17 — New World Translation",
     "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-samuel/17/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-501",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Jehovah is my Shepherd” — name the scripture.",
+    "answer": "Psalm 23:1",
+    "acceptedAnswers": [
+      "Psalm 23:1"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Psalm 23:1",
+    "sourceTitle": "Psalms 23 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/23/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-502",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“The meek will possess” — name the scripture.",
+    "answer": "Psalm 37:11",
+    "acceptedAnswers": [
+      "Psalm 37:11"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Psalm 37:11",
+    "sourceTitle": "Psalms 37 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/37/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-503",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Throw your burden” — name the scripture.",
+    "answer": "Psalm 55:22",
+    "acceptedAnswers": [
+      "Psalm 55:22"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Psalm 55:22",
+    "sourceTitle": "Psalms 55 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/55/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-504",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Whose name is Jehovah” — name the scripture.",
+    "answer": "Psalm 83:18",
+    "acceptedAnswers": [
+      "Psalm 83:18"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Psalm 83:18",
+    "sourceTitle": "Psalms 83 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/psalms/83/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-505",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Trust in Jehovah” — name the scripture.",
+    "answer": "Proverbs 3:5",
+    "acceptedAnswers": [
+      "Proverbs 3:5"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Proverbs 3:5",
+    "sourceTitle": "Proverbs 3 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/proverbs/3/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-506",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“A true friend” — name the scripture.",
+    "answer": "Proverbs 17:17",
+    "acceptedAnswers": [
+      "Proverbs 17:17"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Proverbs 17:17",
+    "sourceTitle": "Proverbs 17 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/proverbs/17/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-507",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Those hoping in Jehovah” — name the scripture.",
+    "answer": "Isaiah 40:31",
+    "acceptedAnswers": [
+      "Isaiah 40:31"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Isaiah 40:31",
+    "sourceTitle": "Isaiah 40 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/isaiah/40/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-508",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Do not be afraid” — name the scripture.",
+    "answer": "Isaiah 41:10",
+    "acceptedAnswers": [
+      "Isaiah 41:10"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Isaiah 41:10",
+    "sourceTitle": "Isaiah 41 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/isaiah/41/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-509",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Cherish loyalty” — name the scripture.",
+    "answer": "Micah 6:8",
+    "acceptedAnswers": [
+      "Micah 6:8"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Micah 6:8",
+    "sourceTitle": "Micah 6 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/micah/6/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-510",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“The joy of Jehovah” — name the scripture.",
+    "answer": "Nehemiah 8:10",
+    "acceptedAnswers": [
+      "Nehemiah 8:10"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Nehemiah 8:10",
+    "sourceTitle": "Nehemiah 8 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/nehemiah/8/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-511",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Happy are the mild-tempered” — name the scripture.",
+    "answer": "Matthew 5:5",
+    "acceptedAnswers": [
+      "Matthew 5:5"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 5:5",
+    "sourceTitle": "Matthew 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/5/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-512",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Happy are the peacemakers” — name the scripture.",
+    "answer": "Matthew 5:9",
+    "acceptedAnswers": [
+      "Matthew 5:9"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 5:9",
+    "sourceTitle": "Matthew 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/5/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-513",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“You are the light” — name the scripture.",
+    "answer": "Matthew 5:14",
+    "acceptedAnswers": [
+      "Matthew 5:14"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 5:14",
+    "sourceTitle": "Matthew 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/5/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-514",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Keep on asking” — name the scripture.",
+    "answer": "Matthew 7:7",
+    "acceptedAnswers": [
+      "Matthew 7:7"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 7:7",
+    "sourceTitle": "Matthew 7 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/7/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-515",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Come to me” — name the scripture.",
+    "answer": "Matthew 11:28",
+    "acceptedAnswers": [
+      "Matthew 11:28"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 11:28",
+    "sourceTitle": "Matthew 11 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/11/",
+    "points": 1,
+    "difficulty": "easy",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-516",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Love your neighbor” — name the scripture.",
+    "answer": "Matthew 22:39",
+    "acceptedAnswers": [
+      "Matthew 22:39"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Matthew 22:39",
+    "sourceTitle": "Matthew 22 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/matthew/22/",
     "points": 2,
     "difficulty": "medium",
     "forbiddenWords": []
+  },
+  {
+    "id": "card-517",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Love Jehovah your God” — name the scripture.",
+    "answer": "Mark 12:30",
+    "acceptedAnswers": [
+      "Mark 12:30"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Mark 12:30",
+    "sourceTitle": "Mark 12 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/mark/12/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-518",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Happy are those hearing” — name the scripture.",
+    "answer": "Luke 11:28",
+    "acceptedAnswers": [
+      "Luke 11:28"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Luke 11:28",
+    "sourceTitle": "Luke 11 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/luke/11/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-519",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“The truth will set you free” — name the scripture.",
+    "answer": "John 8:32",
+    "acceptedAnswers": [
+      "John 8:32"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 8:32",
+    "sourceTitle": "John 8 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/8/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-520",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“I am the resurrection” — name the scripture.",
+    "answer": "John 11:25",
+    "acceptedAnswers": [
+      "John 11:25"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 11:25",
+    "sourceTitle": "John 11 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/11/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-521",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Love one another” — name the scripture.",
+    "answer": "John 13:34",
+    "acceptedAnswers": [
+      "John 13:34"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 13:34",
+    "sourceTitle": "John 13 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/13/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-522",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“I am the way” — name the scripture.",
+    "answer": "John 14:6",
+    "acceptedAnswers": [
+      "John 14:6"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 14:6",
+    "sourceTitle": "John 14 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/14/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-523",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“No one has love greater” — name the scripture.",
+    "answer": "John 15:13",
+    "acceptedAnswers": [
+      "John 15:13"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 15:13",
+    "sourceTitle": "John 15 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/15/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-524",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Everlasting life” — name the scripture.",
+    "answer": "John 17:3",
+    "acceptedAnswers": [
+      "John 17:3"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "John 17:3",
+    "sourceTitle": "John 17 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/john/17/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-525",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“More happiness in giving” — name the scripture.",
+    "answer": "Acts 20:35",
+    "acceptedAnswers": [
+      "Acts 20:35"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Acts 20:35",
+    "sourceTitle": "Acts 20 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/acts/20/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-526",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Neither death nor life” — name the scripture.",
+    "answer": "Romans 8:38",
+    "acceptedAnswers": [
+      "Romans 8:38"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Romans 8:38",
+    "sourceTitle": "Romans 8 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/romans/8/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-527",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Rejoice in the hope” — name the scripture.",
+    "answer": "Romans 12:12",
+    "acceptedAnswers": [
+      "Romans 12:12"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Romans 12:12",
+    "sourceTitle": "Romans 12 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/romans/12/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-528",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Keep conquering the evil” — name the scripture.",
+    "answer": "Romans 12:21",
+    "acceptedAnswers": [
+      "Romans 12:21"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Romans 12:21",
+    "sourceTitle": "Romans 12 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/romans/12/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-529",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Love is long-suffering” — name the scripture.",
+    "answer": "1 Corinthians 13:4",
+    "acceptedAnswers": [
+      "1 Corinthians 13:4"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "1 Corinthians 13:4",
+    "sourceTitle": "1 Corinthians 13 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-corinthians/13/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-530",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Walking by faith” — name the scripture.",
+    "answer": "2 Corinthians 5:7",
+    "acceptedAnswers": [
+      "2 Corinthians 5:7"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "2 Corinthians 5:7",
+    "sourceTitle": "2 Corinthians 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-corinthians/5/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-531",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Fruitage of the spirit” — name the scripture.",
+    "answer": "Galatians 5:22",
+    "acceptedAnswers": [
+      "Galatians 5:22"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Galatians 5:22",
+    "sourceTitle": "Galatians 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/galatians/5/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-532",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Become kind” — name the scripture.",
+    "answer": "Ephesians 4:32",
+    "acceptedAnswers": [
+      "Ephesians 4:32"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Ephesians 4:32",
+    "sourceTitle": "Ephesians 4 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/ephesians/4/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-533",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Peace of God” — name the scripture.",
+    "answer": "Philippians 4:7",
+    "acceptedAnswers": [
+      "Philippians 4:7"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Philippians 4:7",
+    "sourceTitle": "Philippians 4 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/philippians/4/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-534",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Pray constantly” — name the scripture.",
+    "answer": "1 Thessalonians 5:17",
+    "acceptedAnswers": [
+      "1 Thessalonians 5:17"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "1 Thessalonians 5:17",
+    "sourceTitle": "1 Thessalonians 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-thessalonians/5/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-535",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“All Scripture is inspired” — name the scripture.",
+    "answer": "2 Timothy 3:16",
+    "acceptedAnswers": [
+      "2 Timothy 3:16"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "2 Timothy 3:16",
+    "sourceTitle": "2 Timothy 3 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/2-timothy/3/",
+    "points": 2,
+    "difficulty": "medium",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-536",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Assured expectation” — name the scripture.",
+    "answer": "Hebrews 11:1",
+    "acceptedAnswers": [
+      "Hebrews 11:1"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Hebrews 11:1",
+    "sourceTitle": "Hebrews 11 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/hebrews/11/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-537",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Keep asking God” — name the scripture.",
+    "answer": "James 1:5",
+    "acceptedAnswers": [
+      "James 1:5"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "James 1:5",
+    "sourceTitle": "James 1 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/james/1/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-538",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Keep your senses” — name the scripture.",
+    "answer": "1 Peter 5:8",
+    "acceptedAnswers": [
+      "1 Peter 5:8"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "1 Peter 5:8",
+    "sourceTitle": "1 Peter 5 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-peter/5/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-539",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“God is love” — name the scripture.",
+    "answer": "1 John 4:8",
+    "acceptedAnswers": [
+      "1 John 4:8"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "1 John 4:8",
+    "sourceTitle": "1 John 4 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/1-john/4/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
+  },
+  {
+    "id": "card-540",
+    "mode": "quote",
+    "category": "Bible Quotations",
+    "prompt": "“Wipe out every tear” — name the scripture.",
+    "answer": "Revelation 21:4",
+    "acceptedAnswers": [
+      "Revelation 21:4"
+    ],
+    "hint": "Identify the Bible reference.",
+    "reference": "Revelation 21:4",
+    "sourceTitle": "Revelation 21 — New World Translation",
+    "sourceUrl": "https://www.jw.org/en/library/bible/nwt/books/revelation/21/",
+    "points": 3,
+    "difficulty": "advanced",
+    "forbiddenWords": []
   }
 ];
-
 const SOURCES = [
   {name:"New World Translation — Read the Bible Online",url:"https://www.jw.org/en/library/bible/nwt/books/"},
-  {name:"New World Translation — Bible books",url:"https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/"},
-  {name:"Insight on the Scriptures",url:"https://www.jw.org/en/library/books/Insight-on-the-Scriptures/"}
+  {name:"New World Translation — Bible books list",url:"https://www.jw.org/en/library/bible/nwt/books-of-the-bible-list/"},
+  {name:"Insight on the Scriptures",url:"https://www.jw.org/en/library/books/Insight-on-the-Scriptures/"},
+  {name:"JW.org — Bible Questions Answered",url:"https://www.jw.org/en/bible-teachings/questions/"},
+  {name:"JW.org — Bible Study Tools",url:"https://www.jw.org/en/library/"}
 ];
 
 let teams=[];
@@ -9022,6 +9067,8 @@ let turn=0;
 let used=new Set();
 let card=null;
 let turnHistory=[];
+let matchHistory=[];
+let playedThisRound=[];
 let timerFrame=null;
 let turnEnd=0;
 let lastSecond=-1;
@@ -9034,112 +9081,118 @@ let selectedMode="mixed";
 let selectedDifficulty="all";
 let audioCtx=null;
 let toastTimer=null;
+let summaryPending=false;
+let summaryReason="";
+let scoreFixOpen=false;
+let matchPoolTotal=0;
+let turnQuotaBase=1;
+let turnQuotaRemainder=0;
+let turnCardsAllowed=1;
+let savedRemainingMs=TURN_TIME*1000;
+let finalResultsHtml="";
 
-function esc(s){return String(s).replace(/[&<>"']/g,m=>m==="&"?"&amp;":m==="<"?"&lt;":m===">"?"&gt;":m==='"'?"&quot;":"&#39;")}
-function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1600)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+function ensureAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}}
+function playTone(freq,duration=.12,type='sine',volume=.09){if(!audioCtx)return;try{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}}
+function playStartSound(){playTone(520,.09,'sine',.08);setTimeout(()=>playTone(740,.12,'sine',.07),80)}
+function playDrawSound(){playTone(880,.1,'triangle',.09);setTimeout(()=>playTone(1040,.1,'triangle',.07),70)}
+function playCountdownSound(){playTone(560,.08,'square',.06)}
+function playCorrectSound(){playTone(660,.12,'sine',.12);setTimeout(()=>playTone(880,.18,'sine',.11),100)}
+function playPassSound(){playTone(260,.13,'triangle',.10);setTimeout(()=>playTone(180,.18,'triangle',.09),110)}
+function playTimeoutSound(){playTone(320,.14,'sine',.085);setTimeout(()=>playTone(220,.28,'sine',.07),150)}
 
-function ensureAudio(){
-  try{
-    if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)()}
-    if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
-    return true
-  }catch(e){return false}
-}
-function playTone(frequency,duration,type="sine",volume=0.10){
-  ensureAudio();
-  if(!audioCtx)return;
-  const start=()=>{
-    try{
-      const oscillator=audioCtx.createOscillator();
-      const gain=audioCtx.createGain();
-      const now=audioCtx.currentTime;
-      oscillator.type=type;
-      oscillator.frequency.setValueAtTime(frequency,now);
-      gain.gain.setValueAtTime(0.0001,now);
-      gain.gain.exponentialRampToValueAtTime(volume,now+0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
-      oscillator.connect(gain);gain.connect(audioCtx.destination);
-      oscillator.start(now);oscillator.stop(now+duration+0.02)
-    }catch(e){}
-  };
-  if(audioCtx.state==='suspended') audioCtx.resume().then(start).catch(()=>{}); else start()
-}
-function playCorrectSound(){playTone(660,.12,'sine',.12);setTimeout(()=>playTone(880,.18,'sine',.12),100)}
-function playPassSound(){playTone(260,.13,'triangle',.10);setTimeout(()=>playTone(180,.18,'triangle',.10),110)}
-function playTimeoutSound(){playTone(320,.14,'sine',.085);setTimeout(()=>playTone(220,.16,'triangle',.075),125);setTimeout(()=>playTone(140,.22,'triangle',.065),275)}
-function playStartSound(){playTone(520,.10,'sine',.07);setTimeout(()=>playTone(700,.14,'sine',.07),95)}
-function playDrawSound(){playTone(520,.08,'sine',.065)}
-function playCountdownSound(){playTone(560,.08,'square',.07)}
-
-function colorFor(i){return ["#60a5fa","#f472b6","#34d399","#fbbf24","#a78bfa","#fb7185"][i%6]}
+const TEAM_COLORS=["#60a5fa","#f472b6","#34d399","#fbbf24","#a78bfa","#fb7185"];
+function colorFor(i){return TEAM_COLORS[i%TEAM_COLORS.length]}
 function teamSetup(){
   const n=parseInt(document.getElementById('count').value,10)||2;
   document.getElementById('statTeams').textContent=n;
   let out='';
   for(let i=0;i<n;i++){
     const defaultName='Team '+String.fromCharCode(65+i);
-    const colors=["#60a5fa","#f472b6","#34d399","#fbbf24","#a78bfa","#fb7185"].map((c,j)=>`<button type="button" class="dot ${j===0?'sel':''}" data-c="${c}" style="background:${c}" aria-label="Choose team color" onclick="pickColor(${i},this)"></button>`).join('');
+    const colors=TEAM_COLORS.map((c,j)=>`<button type="button" class="dot ${j===i?'sel':''}" data-c="${c}" style="background:${c}" aria-label="Choose team colour ${j+1}" title="Colour ${j+1}" onclick="pickColor(${i},this)"></button>`).join('');
     out+=`<div class="team-row"><input id="teamName${i}" maxlength="22" value="${esc(defaultName)}" aria-label="Team ${i+1} name"><div class="colors" id="colors${i}">${colors}</div></div>`
   }
-  document.getElementById('teams').innerHTML=out
+  document.getElementById('teams').innerHTML=out;
+  updateCardAvailability();
 }
 function pickColor(i,el){document.querySelectorAll(`#colors${i} .dot`).forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
 function chosenColor(i){return document.querySelector(`#colors${i} .sel`)?.dataset.c||colorFor(i)}
 
+function cardsForFilters(mode,difficulty){
+  return DECK.filter(c=>{
+    let modeOK=true;
+    if(mode==='knowledge')modeOK=c.mode==='trivia';
+    else if(mode==='quote')modeOK=c.mode==='quote';
+    else if(mode==='describe')modeOK=c.mode==='describe';
+    else if(mode==='action')modeOK=c.mode==='action';
+    else if(mode==='family')modeOK=['trivia','describe'].includes(c.mode);
+    else if(mode==='youth')modeOK=['trivia','action'].includes(c.mode);
+    else if(mode==='advanced')modeOK=['trivia','quote','describe'].includes(c.mode);
+    if(!modeOK)return false;
+    return difficulty==='all'||c.difficulty===difficulty;
+  });
+}
+function updateCardAvailability(){
+  const el=document.getElementById('cardAvailability');if(!el)return;
+  const mode=document.getElementById('modeSelect')?.value||'mixed';
+  const difficulty=document.getElementById('difficultySelect')?.value||'all';
+  const count=parseInt(document.getElementById('count')?.value||'2',10)||2;
+  const rounds=parseInt(document.getElementById('roundsInput')?.value||'2',10)||2;
+  const available=cardsForFilters(mode,difficulty).length, required=count*rounds;
+  const enough=available>=required;
+  el.innerHTML=`<b>${available} eligible cards</b> for ${required} team turns (${count} teams × ${rounds} rounds). ${enough?'This setup has enough cards.':'Not enough cards — reduce teams/rounds or choose a broader mode/difficulty.'}`;
+  el.style.borderColor=enough?'rgba(46,204,113,.4)':'rgba(231,76,60,.55)';
+  el.style.background=enough?'rgba(46,204,113,.08)':'rgba(231,76,60,.07)';
+}
+function filteredAvailable(){return cardsForFilters(selectedMode,selectedDifficulty).filter(c=>!used.has(DECK.indexOf(c)))}
+function currentTurnSlot(){return (currentRound-1)*teams.length+turn}
+function quotaForCurrentTurn(){const slot=currentTurnSlot();return Math.max(1,turnQuotaBase+(slot<turnQuotaRemainder?1:0))}
 function updateUI(){
-  const a=teams[0], b=teams[1];
-  document.getElementById('leftName').textContent=a?.name||'';document.getElementById('leftName').style.color=a?.color||'var(--gold)';document.getElementById('leftPoints').textContent=a?.score??0;
-  document.getElementById('rightName').textContent=b?.name||'';document.getElementById('rightName').style.color=b?.color||'var(--gold)';document.getElementById('rightPoints').textContent=b?.score??0;
+  const a=teams[0],b=teams[1];
+  document.getElementById('leftName').textContent=a?.name||'';document.getElementById('leftName').style.color=a?.color||'var(--primary-blue)';document.getElementById('leftPoints').textContent=a?.score??0;
+  document.getElementById('rightName').textContent=b?.name||'';document.getElementById('rightName').style.color=b?.color||'var(--primary-blue)';document.getElementById('rightPoints').textContent=b?.score??0;
   document.getElementById('turnName').textContent=teams[turn]?.name||'';document.getElementById('turnBanner').textContent=teams[turn]?.name||'';
   document.getElementById('scoreStrip').innerHTML=teams.map((t,i)=>`<div class="team ${i===turn?'active':''}"><div class="team-head"><div class="team-left"><span class="mini" style="background:${t.color}"></span><span class="team-name">${esc(t.name)}</span></div><span class="team-score">${t.score}</span></div></div>`).join('');
+  renderRoundProgress();
+}
+function renderRoundProgress(){
+  const el=document.getElementById('roundProgress');if(!el)return;
+  const chips=teams.map((t,i)=>{const played=playedThisRound.includes(i),current=i===turn&&!played;const state=played?'played':current?'current':'';const label=played?'✓ Played':current?'● Playing':'Up next';return `<span class="round-team ${state}"><span class="mini" style="background:${t.color}"></span>${esc(t.name)} <span>${label}</span></span>`}).join('');
+  const done=playedThisRound.length;
+  el.innerHTML=`<div class="round-progress-head"><strong>Round ${currentRound} of ${totalRounds}</strong><span>Team ${turn+1} of ${teams.length} · ${done}/${teams.length} teams completed</span></div><div class="round-teams">${chips}</div>`;
 }
 function setTimerVisual(seconds,fraction){
   document.getElementById('num').textContent=Math.max(0,seconds);
-  const C=2*Math.PI*80, timerEl=document.getElementById('timer');
+  const C=2*Math.PI*80,timerEl=document.getElementById('timer');
   document.getElementById('prog').style.strokeDasharray=C.toFixed(3);
   document.getElementById('prog').style.strokeDashoffset=(C*(1-Math.max(0,Math.min(1,fraction)))).toFixed(3);
   timerEl.classList.toggle('warning',seconds<=10);
 }
-function showReady(){
-  document.getElementById('display').innerHTML=`<div class="card-in"><div class="cat">READY</div><div class="q">${esc(teams[turn]?.name||'Team')} — press “Draw Next Card” to start the 60-second turn.</div></div>`;
-}
+function showReady(){document.getElementById('display').innerHTML=`<div class="card-in"><div class="cat">READY</div><div class="q">${esc(teams[turn]?.name||'Team')} — press “Draw Next Card” to start the 60-second turn.</div><div class="hint">Cards available for this match: ${matchPoolTotal||filteredAvailable().length}</div></div>`}
 function prepareTurn(){
-  cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=false;card=null;turnHistory=[];lastSecond=-1;setTimerVisual(TURN_TIME,1);
-  document.getElementById('draw').disabled=used.size>=DECK.length;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;updateUI();showReady();
-}
-function filteredAvailable(){
-  let pool=DECK.map((c,idx)=>({card:c,idx})).filter(x=>!used.has(x.idx));
-  if(selectedMode!=='mixed'){
-    pool=pool.filter(x=>{
-      const m=x.card.mode;
-      if(selectedMode==='knowledge')return m==='trivia';
-      if(selectedMode==='quote')return m==='quote';
-      if(selectedMode==='describe')return m==='describe';
-      if(selectedMode==='action')return m==='action';
-      if(selectedMode==='family')return ['trivia','describe'].includes(m);
-      if(selectedMode==='youth')return ['trivia','action'].includes(m);
-      if(selectedMode==='advanced')return ['trivia','quote','describe'].includes(m);
-      return true
-    })
-  }
-  if(selectedDifficulty!=='all')pool=pool.filter(x=>x.card.difficulty===selectedDifficulty);
-  return pool
+  cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=false;card=null;turnHistory=[];lastSecond=-1;savedRemainingMs=TURN_TIME*1000;
+  turnCardsAllowed=quotaForCurrentTurn();
+  setTimerVisual(TURN_TIME,1);
+  document.getElementById('draw').disabled=filteredAvailable().length===0;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;
+  updateUI();showReady();saveState();
 }
 function renderCard(c){
   const forbidden=(c.forbiddenWords||[]).length?`<div class="forbidden">${c.forbiddenWords.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';
-  document.getElementById('display').innerHTML=`<div class="card-in"><div class="cat">${esc(c.category)}</div><div class="topic">${esc(c.difficulty)} difficulty</div><div class="pts">${c.points} POINT${c.points===1?'':'S'}</div><div class="q">${esc(c.prompt)}</div>${forbidden}<div class="ans">${esc(c.answer)}</div><div class="hint"><b>Hint:</b> ${esc(c.hint)}</div></div>`;
+  document.getElementById('display').innerHTML=`<div class="card-in"><div class="cat">${esc(c.category)}</div><div class="topic">${esc(c.difficulty)} difficulty</div><div class="pts">${c.points} POINT${c.points===1?'':'S'}</div><div class="q">${esc(c.prompt)}</div>${forbidden}<div class="ans">${esc(c.answer)}</div><div class="hint"><b>Hint:</b> ${esc(c.hint)}</div><a class="source-link card-source" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Open Bible source ↗</a></div>`;
 }
 function chooseNextCard(){
   const available=filteredAvailable();
-  if(!available.length){endTurn('No more cards available');return false}
+  if(!available.length)return false;
   const choice=available[Math.floor(Math.random()*available.length)];
-  used.add(choice.idx);card=choice.card;
-  turnHistory.push({teamIndex:turn,question:card.prompt,answer:card.answer,reference:card.reference,sourceUrl:card.sourceUrl,sourceTitle:card.sourceTitle,points:card.points,result:null});
-  renderCard(card);return true
+  const index=DECK.indexOf(choice);used.add(index);card=choice;
+  turnHistory.push({cardId:card.id,teamIndex:turn,question:card.prompt,answer:card.answer,reference:card.reference,sourceUrl:card.sourceUrl,sourceTitle:card.sourceTitle,cardPoints:card.points,points:0,result:null});
+  renderCard(card);saveState();return true;
 }
 function drawCard(skipCountdown=false){
-  if(turnActive||countdownRunning||gameLocked||used.size>=DECK.length)return;
-  ensureAudio();playStartSound();countdownRunning=true;gameLocked=true;document.getElementById('draw').disabled=true;
+  if(turnActive||countdownRunning||gameLocked||summaryPending)return;
+  if(!filteredAvailable().length){completeTurn('No eligible cards remain');return}
+  ensureAudio();playStartSound();countdownRunning=true;gameLocked=true;document.getElementById('draw').disabled=true;saveState();
   if(skipCountdown){finishCountdown();return}
   const overlay=document.getElementById('countOverlay'),out=document.getElementById('countNumber');overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');let i=0;const nums=[3,2,1];
   function step(){
@@ -9149,112 +9202,175 @@ function drawCard(skipCountdown=false){
   step()
 }
 function finishCountdown(){
-  countdownRunning=false;gameLocked=false;
-  if(!chooseNextCard())return;
-  turnActive=true;document.getElementById('yes').disabled=false;document.getElementById('no').disabled=false;playDrawSound();startTurnTimer();
+  countdownRunning=false;gameLocked=false;turnCardsAllowed=quotaForCurrentTurn();
+  if(!chooseNextCard()){completeTurn('No eligible cards remain');return}
+  turnActive=true;document.getElementById('draw').disabled=true;document.getElementById('yes').disabled=false;document.getElementById('no').disabled=false;playDrawSound();startTurnTimer(TURN_TIME*1000);saveState();
 }
-function startTurnTimer(){
-  cancelAnimationFrame(timerFrame);turnEnd=performance.now()+TURN_TIME*1000;lastSecond=TURN_TIME;
+function startTurnTimer(remainingMs=TURN_TIME*1000){
+  cancelAnimationFrame(timerFrame);savedRemainingMs=Math.max(0,remainingMs);turnEnd=performance.now()+savedRemainingMs;lastSecond=-1;
   function tick(){
     if(!turnActive)return;
     const ms=Math.max(0,turnEnd-performance.now()),seconds=Math.ceil(ms/1000),fraction=ms/(TURN_TIME*1000);
-    if(seconds!==lastSecond){lastSecond=seconds;if(seconds<=10&&seconds>0)playTone(seconds===10?620:820,.07,seconds===10?'triangle':'square',seconds===10?.08:.055);setTimerVisual(seconds,fraction)}
-    if(ms<=0){timerFrame=null;endTurn('Time’s up');return}
+    setTimerVisual(seconds,fraction);
+    if(seconds!==lastSecond){lastSecond=seconds;if(seconds>0&&seconds<=10)playTone(720-(10-seconds)*28,.055,'sine',.045);savedRemainingMs=ms;saveState()}
+    if(ms<=0){endTurn('Time’s up');return}
     timerFrame=requestAnimationFrame(tick)
   }
-  timerFrame=requestAnimationFrame(tick)
+  tick()
 }
 function scoreCard(ok){
-  if(!card||!turnActive||gameLocked)return;
+  if(!card||!turnActive||gameLocked||summaryPending)return;
   ensureAudio();gameLocked=true;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;
   const item=turnHistory[turnHistory.length-1];
   if(item){item.result=ok?'Correct':'Pass';item.points=ok?card.points:0}
   if(ok){playCorrectSound();teams[turn].score+=card.points;showToast(`${card.points} point${card.points===1?'':'s'} for ${teams[turn].name}`)}else{playPassSound();showToast('Pass — next card')}
+  // Update the visible scoreboard immediately, before the next card is loaded.
+  card=null;updateUI();saveState();
   setTimeout(()=>{
     if(!turnActive)return;
-    card=null;gameLocked=false;
-    if(filteredAvailable().length===0){
-      cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;gameLocked=true;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;document.getElementById('draw').disabled=true;showTurnSummary('Turn complete');return
-    }
+    if(turnHistory.length>=turnCardsAllowed){completeTurn('Card allowance for this turn completed');return}
+    if(!filteredAvailable().length){completeTurn('No eligible cards remain');return}
+    gameLocked=false;
     if(chooseNextCard()){document.getElementById('yes').disabled=false;document.getElementById('no').disabled=false}
+    else completeTurn('No eligible cards remain');
     saveState()
   },120)
 }
-function endTurn(reason='Time’s up'){
-  cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=true;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;document.getElementById('draw').disabled=true;
-  if(reason==='Time’s up'){const item=turnHistory[turnHistory.length-1];if(item && !item.result){item.result='Time up';item.points=0}playTimeoutSound()}
-  showTurnSummary(reason)
+function completeTurn(reason='Turn complete'){
+  cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=true;summaryPending=true;summaryReason=reason;scoreFixOpen=false;
+  document.getElementById('countOverlay').classList.remove('show');document.getElementById('countOverlay').setAttribute('aria-hidden','true');
+  document.getElementById('draw').disabled=true;document.getElementById('yes').disabled=true;document.getElementById('no').disabled=true;
+  const last=turnHistory[turnHistory.length-1];if(last&&!last.result){last.result=reason==='Time’s up'?'Time up':'Unanswered';last.points=0}
+  if(!playedThisRound.includes(turn))playedThisRound.push(turn);
+  matchHistory.push({round:currentRound,teamIndex:turn,teamName:teams[turn]?.name||`Team ${turn+1}`,cards:turnHistory.map(x=>({...x}))});
+  savedRemainingMs=0;updateUI();saveState();showTurnSummary(reason);
 }
-function showTurnSummary(reason){
-  const items=turnHistory;
-  const turnPoints=items.reduce((sum,item)=>sum+(Number(item.points)||0),0);
-  const teamScore=teams[turn]?.score||0;
-  const rows=items.map((item,i)=>`<div class="summary-card"><div class="s-question"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Question</span><br>${i+1}. ${esc(item.question)}</div><div class="s-answer"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Answer</span><br>${esc(item.answer)}</div><div class="s-ref"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Reference</span><br>${esc(item.reference||'Not specified')}</div><div class="summary-actions"><span class="round-result ${item.result==='Correct'?'result-correct':'result-pass'}">${esc(item.result||'Pass')}${item.points?` +${item.points} point${item.points===1?'':'s'}`:''}</span><a class="source-link" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener" title="${esc(item.sourceTitle||'jw.org source')}" onclick="showToast('Opening jw.org source…')">Open source ↗</a></div></div>`).join('');
-  openModal(`<div class="gem" style="margin:0 auto 8px">💎</div><h2>${esc(teams[turn]?.name||'Team')} — 60-second turn complete</h2><p>${esc(reason)}.</p><div class="summary-total"><div><span>Points earned this turn</span><b>${turnPoints}</b></div><div><span>Total team score</span><b>${teamScore}</b></div></div><div class="summary-list">${rows||'<div class="summary-card"><div class="s-question">No cards completed.</div></div>'}</div><button class="btn primary" style="width:100%" onclick="continueAfterTurn()">Next Team</button>`)
+function endTurn(reason='Time’s up'){if(!turnActive)return;if(reason==='Time’s up')playTimeoutSound();completeTurn(reason)}
+function turnPoints(){return turnHistory.reduce((sum,item)=>sum+(Number(item.points)||0),0)}
+function buildTurnSummary(reason){
+  const rows=turnHistory.map((item,i)=>{
+    const canFix=scoreFixOpen?`<button class="btn secondary fix-action" onclick="toggleTurnCardResult(${i})">Change to ${item.result==='Correct'?'Pass':'Correct'}</button>`:'';
+    return `<div class="summary-card"><div class="s-question"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Card ${i+1}</span><br>${esc(item.question)}</div><div class="s-answer"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Answer</span><br>${esc(item.answer)}</div><div class="s-ref"><span style="color:var(--primary-blue);font-size:11px;text-transform:uppercase;letter-spacing:.08em">Reference</span><br>${esc(item.reference||'Not specified')}</div><div class="summary-actions"><span class="round-result ${item.result==='Correct'?'result-correct':'result-pass'}">${esc(item.result||'Unanswered')}${item.points?` +${item.points} point${item.points===1?'':'s'}`:''}</span><a class="source-link" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener">Open source ↗</a>${canFix}</div></div>`
+  }).join('');
+  const fixes=scoreFixOpen?`<div class="fix-panel"><p><b>Score correction mode:</b> Use the button on any card to switch its result between Correct and Pass. Team totals update immediately.</p><button class="btn secondary" onclick="toggleScoreFixPanel()">Done fixing scores</button></div>`:'';
+  const fixButton=scoreFixOpen?'':`<button class="btn secondary" style="width:100%;margin:8px 0" onclick="toggleScoreFixPanel()">✎ Fix a scoring mistake</button>`;
+  return `<div class="gem" style="margin:0 auto 8px">💎</div><h2>${esc(teams[turn]?.name||'Team')} — turn complete</h2><p>${esc(reason)}. Review the cards below before the next team starts.</p><div class="summary-total"><div><span>Points this turn</span><b id="summaryTurnPoints">${turnPoints()}</b></div><div><span>Total team score</span><b id="summaryTeamPoints">${teams[turn]?.score||0}</b></div></div>${fixButton}${fixes}<div class="summary-list">${rows||'<div class="summary-card"><div class="s-question">No cards completed.</div></div>'}</div><button class="btn primary" style="width:100%" onclick="continueAfterTurn()">${currentRound===totalRounds&&turn===teams.length-1?'Finish Match':'Next Team'}</button>`;
+}
+function showTurnSummary(reason=summaryReason){summaryReason=reason;summaryPending=true;openModal(buildTurnSummary(reason))}
+function toggleScoreFixPanel(){scoreFixOpen=!scoreFixOpen;showTurnSummary(summaryReason)}
+function toggleTurnCardResult(index){
+  const item=turnHistory[index];if(!item)return;
+  const wasCorrect=item.result==='Correct',oldPoints=Number(item.points)||0,newCorrect=!wasCorrect,newPoints=newCorrect?(Number(item.cardPoints)||0):0;
+  teams[turn].score+=newPoints-oldPoints;item.result=newCorrect?'Correct':'Pass';item.points=newPoints;
+  const entry=matchHistory[matchHistory.length-1];if(entry&&entry.round===currentRound&&entry.teamIndex===turn&&entry.cards[index])entry.cards[index]={...item};
+  updateUI();saveState();showTurnSummary(summaryReason);showToast('Score corrected');
 }
 function continueAfterTurn(){
-  closeModal();
-  if(used.size>=DECK.length){endMatch();return}
-  const lastTeam=turn===teams.length-1;
-  if(lastTeam){currentRound++;if(currentRound>totalRounds){endMatch();return}turn=0}else{turn++}
-  saveState();prepareTurn();showToast(`${teams[turn].name} — next 60-second turn`)
+  closeModal();summaryPending=false;scoreFixOpen=false;
+  if(turn===teams.length-1){
+    if(currentRound>=totalRounds){saveState();endMatch();return}
+    currentRound++;turn=0;playedThisRound=[];
+  }else turn++;
+  turnHistory=[];card=null;saveState();prepareTurn();showToast(`Round ${currentRound} — ${teams[turn].name} is up next`)
 }
 function endMatch(){
-  cancelAnimationFrame(timerFrame);turnActive=false;gameLocked=true;playStartSound();
-  const ranked=[...teams].sort((a,b)=>b.score-a.score),top=ranked[0]?.score||0,leaders=ranked.filter(t=>t.score===top),title=leaders.length===1?'Match Complete':'Match Complete — Tie';
-  const rows=ranked.map(t=>`<div class="final-row"><span><span class="mini" style="display:inline-block;background:${t.color};vertical-align:middle;margin-right:7px"></span>${esc(t.name)}</span><b>${t.score}</b></div>`).join('');
-  openModal(`<div class="gem" style="margin:0 auto 8px">🏆</div><h2>${title}</h2><p>All selected rounds are complete.</p><div class="final">${rows}</div><button class="btn primary" style="width:100%" onclick="returnToStartScreen();closeModal()">Start Game</button>`);clearState()
+  cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=true;summaryPending=false;playStartSound();
+  const ranked=[...teams].sort((a,b)=>b.score-a.score),top=ranked[0]?.score??0,leaders=ranked.filter(t=>t.score===top),winnerNames=leaders.map(t=>t.name).join(' & ');
+  const podiumOrder=[ranked[1],ranked[0],ranked[2]];
+  const podium=podiumOrder.map((t,idx)=>{const actual=idx===0?2:idx===1?1:3,medal=actual===1?'🥇':actual===2?'🥈':'🥉',cls=actual===1?'first':actual===2?'second':'third';return `<div class="podium-slot ${cls}"><div class="podium-medal">${t?medal:'—'}</div><div class="podium-rank">${t?`${actual}${actual===1?'st':actual===2?'nd':'rd'} place`:'No team'}</div><div class="podium-name">${t?esc(t.name):'—'}</div><div class="podium-points">${t?t.score:0}</div></div>`}).join('');
+  const rows=ranked.map((t,i)=>`<div class="final-row"><span><span class="mini" style="display:inline-block;background:${t.color};vertical-align:middle;margin-right:7px"></span>${i+1}. ${esc(t.name)}</span><b>${t.score} points</b></div>`).join('');
+  finalResultsHtml=`<div class="paradise-banner"><div class="paradise-kicker">🏆 Match champions 🏆</div><h2>WELCOME TO PARADISE</h2><p>${leaders.length>1?'Winning teams:':'Winning team:'} ${esc(winnerNames)}</p></div><h2>${leaders.length>1?'It’s a tie!':'Congratulations!'}</h2><p>All ${totalRounds} rounds are complete. Here is the final podium.</p><div class="podium">${podium}</div><div class="final">${rows}</div><div class="summary-actions"><button class="btn secondary" onclick="showMatchStats()">Match statistics</button><button class="btn primary" onclick="rematchSameTeams()">↻ Rematch same teams</button></div><button class="btn secondary" style="width:100%;margin-top:9px" onclick="returnToStartScreen()">New game / Change teams</button>`;
+  openModal(finalResultsHtml);clearState();
+}
+function getMatchStats(){
+  return teams.map((t,i)=>{
+    const cards=matchHistory.filter(h=>h.teamIndex===i).flatMap(h=>h.cards||[]);
+    const correct=cards.filter(c=>c.result==='Correct').length;
+    const passed=cards.filter(c=>c.result!=='Correct').length;
+    const points=Number(t.score)||0;
+    return {team:t,cards:cards.length,correct,passed,points,accuracy:cards.length?Math.round(correct/cards.length*100):0};
+  });
+}
+function showMatchStats(){
+  const stats=getMatchStats(),cardsTotal=stats.reduce((s,x)=>s+x.cards,0),correctTotal=stats.reduce((s,x)=>s+x.correct,0),passedTotal=stats.reduce((s,x)=>s+x.passed,0),pointsTotal=stats.reduce((s,x)=>s+x.points,0);
+  const rows=stats.map(x=>`<tr><td><span class="mini" style="display:inline-block;background:${x.team.color};margin-right:5px"></span>${esc(x.team.name)}</td><td>${x.points}</td><td>${x.cards}</td><td>${x.correct}</td><td>${x.passed}</td><td>${x.accuracy}%</td></tr>`).join('');
+  openModal(`<h2>Match statistics</h2><p>Final performance across all completed turns and score corrections.</p><div class="stats-grid"><div class="stats-tile"><strong>${cardsTotal}</strong><small>Cards played</small></div><div class="stats-tile"><strong>${correctTotal}</strong><small>Correct</small></div><div class="stats-tile"><strong>${pointsTotal}</strong><small>Total points</small></div></div><table class="stats-table"><thead><tr><th>Team</th><th>Pts</th><th>Cards</th><th>Correct</th><th>Pass</th><th>Accuracy</th></tr></thead><tbody>${rows}</tbody></table><p>${passedTotal} passes / unanswered cards · ${teams.length} teams · ${totalRounds} rounds.</p><button class="btn secondary" style="width:100%" onclick="openModal(finalResultsHtml)">Back to results</button><button class="btn primary" style="width:100%;margin-top:8px" onclick="rematchSameTeams()">Rematch same teams</button>`)
+}
+function rematchSameTeams(){
+  teams=teams.map(t=>({...t,score:0}));turn=0;used.clear();card=null;turnHistory=[];matchHistory=[];playedThisRound=[];currentRound=1;summaryPending=false;summaryReason='';scoreFixOpen=false;finalResultsHtml='';
+  const pool=cardsForFilters(selectedMode,selectedDifficulty).length,slots=teams.length*totalRounds;
+  if(pool<slots){showToast('Not enough cards for this rematch settings.');return}
+  matchPoolTotal=pool;turnQuotaBase=Math.floor(pool/slots);turnQuotaRemainder=pool%slots;activateGame();prepareTurn();saveState();showToast('Rematch ready — same teams, fresh scores')
 }
 function openSources(){
-  const cards=SOURCES.map(s=>`<div class="source-card" style="padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff"><b>${esc(s.name)}</b><div style="margin-top:5px;color:var(--muted);font-size:11px">${esc(s.url)}</div></div>`).join('');
-  openModal(`<h2>jw.org Sources</h2><p>GEMZ💎 keeps its card deck inside this HTML file. The source links are included in the card data and are only opened when you choose a link from a turn summary.</p><div class="source-grid">${cards}</div><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)
+  const cards=SOURCES.map(s=>`<a class="source-card" href="${esc(s.url)}" target="_blank" rel="noopener"><span><b>${esc(s.name)}</b><br><small>Official JW.org material</small></span><small>Open ↗</small></a>`).join('');
+  openModal(`<h2>JW.org Sources</h2><p>Explore the official Bible and publication sources used as reference families for GEMZ. Individual cards also include a direct Bible chapter link.</p><div>${cards}</div><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)
 }
-function openHelp(){openModal(`<h2>Quick Controls</h2><p><b>Draw Next Card</b> starts the current team’s 60-second turn.<br><b>Correct</b> scores the card and immediately loads another card for the same team.<br><b>Pass</b> immediately loads another card for the same team without scoring.<br>The turn changes only when the 60 seconds end or the deck/filter has no unused cards.</p><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)}
+function openHelp(){openModal(`<h2>Quick Controls</h2><p><b>Draw Next Card</b> starts the current team’s 60-second turn.<br><b>Correct</b> awards the card’s points and loads the next card.<br><b>Pass</b> awards 0 points and loads the next card.<br>After each team turn, use <b>Fix a scoring mistake</b> to change any card between Correct and Pass before the next team starts.</p><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)}
 function openRules(){openModal(`<h2>Rules</h2><div class="rules-list">
-  <div><b>1. Teams & setup</b><p>Choose the number of teams, team names, game mode, difficulty, and number of rounds before starting.</p></div>
-  <div><b>2. 60-second turns</b><p>Each team gets one continuous 60-second turn. The 3-2-1 countdown plays only when that team’s turn begins.</p></div>
-  <div><b>3. Start the turn</b><p>Press <b>Draw Next Card</b> to begin the current team’s 60-second turn and reveal the first card.</p></div>
-  <div><b>4. Correct / Pass</b><p><b>Correct</b> awards the card’s points and immediately loads the next card for the same team. <b>Pass</b> awards 0 points and immediately loads the next card for the same team. Neither starts another countdown.</p></div>
-  <div><b>5. Keep playing</b><p>The same team continues answering cards until the 60 seconds expire. The goal is to complete as many cards as possible during the turn.</p></div>
-  <div><b>6. Time expires</b><p>When the 60-second timer reaches zero, that team’s turn ends. The current unresolved card is recorded as a time-up result.</p></div>
-  <div><b>7. Turn summary</b><p>After every turn, the game shows every card reached during that turn with the question, answer, reference, result, points earned on that card, and an <b>Open source ↗</b> link.</p></div>
-  <div><b>8. Turn score</b><p>The summary shows how many points the team earned during that 60-second turn. The scoreboard also keeps the team’s cumulative match score.</p></div>
-  <div><b>9. Source links</b><p>Source links appear only in the turn summary. They open the selected jw.org page in a new browser tab.</p></div>
-  <div><b>10. Next team</b><p>After the summary, press <b>Next Team</b>. The next team receives its own 60-second turn with a new countdown.</p></div>
-  <div><b>11. Rounds</b><p>A round consists of one 60-second turn for every team. After the final team completes a round, the next round begins until the selected number of rounds is complete.</p></div>
-  <div><b>12. Card use</b><p>A card is used only once during the match. When no eligible unused cards remain for the selected mode and difficulty, the game ends the current turn and proceeds to the summary or match completion.</p></div>
-  <div><b>13. Game modes</b><p>Mixed mode uses all card types. Other modes filter the deck by Bible knowledge, Bible quotations, Describe, Act it out, Family worship, Youth, or Advanced.</p></div>
-  <div><b>14. Difficulty</b><p>Use All, Easy, Medium, or Advanced to filter eligible cards.</p></div>
-  <div><b>15. Accessibility</b><p>Use <b>High Contrast</b> in the ⋮ menu for a stronger-contrast display.</p></div>
-  <div><b>16. Starting screen</b><p>The <b>Start Game</b> option in the ⋮ menu returns to the starting screen so a new match can be configured.</p></div>
+  <div><b>1. Teams & setup</b><p>Choose the number of teams, team names, colours, game mode, difficulty and number of rounds.</p></div>
+  <div><b>2. 60-second turns</b><p>Each team gets one timed turn per round. The 3-2-1 countdown starts the first card.</p></div>
+  <div><b>3. Correct / Pass</b><p>Correct awards the card value; Pass awards zero. The current team continues until time or its fair card allowance runs out.</p></div>
+  <div><b>4. Score review</b><p>After every team turn, use Fix a scoring mistake to change a card between Correct and Pass. Scores and statistics update immediately.</p></div>
+  <div><b>5. Rounds</b><p>The round tracker shows which teams have played, which team is active and the current round number.</p></div>
+  <div><b>6. Card fairness</b><p>The available cards are distributed across all scheduled team turns so the selected mode and difficulty have enough cards for the match.</p></div>
+  <div><b>7. Saved match</b><p>GEMZ automatically saves the match in this browser. Refresh the page and choose Resume saved match to continue.</p></div>
+  <div><b>8. Match results</b><p>The final screen shows the winner, podium, total points and match statistics. You can rematch with the same teams.</p></div>
 </div><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)}
-function openAbout(){openModal(`<h2>About / More Information</h2><p>The deck is stored inside this HTML file, so the game itself needs no internet connection. Card sources point to jw.org material, using the New World Translation and related publications. Source links open only when you choose to browse them.</p><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)}
+function openAbout(){openModal(`<h2>About GEMZ 💎</h2><p>The card deck is stored in this standalone HTML file. Gameplay does not need a network connection; opening JW.org source links requires internet access. Match recovery uses this browser’s local storage.</p><button class="btn primary" style="width:100%" onclick="closeModal()">Close</button>`)}
 function openModal(content){document.getElementById('modal').innerHTML=content;document.getElementById('modalBg').classList.add('show');document.getElementById('modalBg').setAttribute('aria-hidden','false')}
 function closeModal(){document.getElementById('modalBg').classList.remove('show');document.getElementById('modalBg').setAttribute('aria-hidden','true')}
 function modalBackdrop(e){if(e.target.id==='modalBg')closeModal()}
 function toggleOverflowMenu(e){e?.stopPropagation();const menu=document.getElementById('overflowMenu'),btn=document.getElementById('overflowBtn');const open=!menu.hidden;menu.hidden=open;btn.setAttribute('aria-expanded',String(!open))}
 function closeOverflowMenu(){const menu=document.getElementById('overflowMenu'),btn=document.getElementById('overflowBtn');if(menu){menu.hidden=true;btn.setAttribute('aria-expanded','false')}}
-document.addEventListener('click',e=>{const w=document.querySelector('.overflow-wrap');if(w&&!w.contains(e.target))closeOverflowMenu()})
+document.addEventListener('click',e=>{const w=document.querySelector('.overflow-wrap');if(w&&!w.contains(e.target))closeOverflowMenu()});
 function activateGame(){document.getElementById('start').classList.remove('active');document.getElementById('game').classList.add('active')}
-function returnToStartScreen(){cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=false;closeModal();clearState();document.getElementById('game').classList.remove('active');document.getElementById('start').classList.add('active');teamSetup();showToast('Starting screen')}
+function returnToStartScreen(){cancelAnimationFrame(timerFrame);timerFrame=null;turnActive=false;countdownRunning=false;gameLocked=false;summaryPending=false;closeModal();clearState();document.getElementById('game').classList.remove('active');document.getElementById('start').classList.add('active');teamSetup();checkSavedMatch();showToast('Starting screen')}
 function startGame(){
   ensureAudio();playStartSound();
-  const n=parseInt(document.getElementById('count').value,10)||2, seen=new Set();teams=[];
-  for(let i=0;i<n;i++){const name=(document.getElementById(`teamName${i}`)?.value.trim()||`Team ${String.fromCharCode(65+i)}`),color=chosenColor(i);if(seen.has(color)){showToast('Choose a different colour for each team.');return}seen.add(color);teams.push({name,color,score:0})}
-  totalRounds=parseInt(document.getElementById('roundsInput').value,10)||2;selectedMode=document.getElementById('modeSelect').value||'mixed';selectedDifficulty=document.getElementById('difficultySelect').value||'all';currentRound=1;turn=0;used.clear();card=null;turnHistory=[];activateGame();updateUI();prepareTurn();saveState()
+  const n=parseInt(document.getElementById('count').value,10)||2,seen=new Set(),newTeams=[];
+  for(let i=0;i<n;i++){
+    const name=(document.getElementById(`teamName${i}`)?.value.trim()||`Team ${String.fromCharCode(65+i)}`),color=chosenColor(i);
+    if(seen.has(color)){showToast('Choose a different colour for every team.');return}
+    seen.add(color);newTeams.push({name,color,score:0});
+  }
+  const rounds=parseInt(document.getElementById('roundsInput').value,10)||2;
+  const mode=document.getElementById('modeSelect').value||'mixed',difficulty=document.getElementById('difficultySelect').value||'all';
+  const pool=cardsForFilters(mode,difficulty).length,slots=n*rounds;
+  if(pool<slots){openModal(`<h2>Not enough cards for this setup</h2><p>Your selected game mode and difficulty provide <b>${pool}</b> cards, but ${n} teams × ${rounds} rounds require at least <b>${slots}</b> cards.</p><p>Choose fewer teams or rounds, or select a broader game mode/difficulty.</p><button class="btn primary" style="width:100%" onclick="closeModal()">Change setup</button>`);return}
+  teams=newTeams;totalRounds=rounds;selectedMode=mode;selectedDifficulty=difficulty;currentRound=1;turn=0;used.clear();card=null;turnHistory=[];matchHistory=[];playedThisRound=[];summaryPending=false;summaryReason='';scoreFixOpen=false;
+  matchPoolTotal=pool;turnQuotaBase=Math.floor(pool/slots);turnQuotaRemainder=pool%slots;turnCardsAllowed=quotaForCurrentTurn();
+  activateGame();updateUI();prepareTurn();saveState();
+}
+function saveState(){
+  if(!teams.length)return;
+  const remaining=turnActive?Math.max(0,turnEnd-performance.now()):savedRemainingMs;
+  const state={deckVersion:DECK_VERSION,teams,turn,used:[...used],cardId:card?.id||null,turnHistory,matchHistory,playedThisRound,currentRound,totalRounds,selectedMode,selectedDifficulty,turnActive,summaryPending,summaryReason,scoreFixOpen,matchPoolTotal,turnQuotaBase,turnQuotaRemainder,turnCardsAllowed,remainingMs:remaining};
+  try{localStorage.setItem('gemzState',JSON.stringify(state))}catch(e){}
+}
+function clearState(){try{localStorage.removeItem('gemzState')}catch(e){}}
+function loadState(){try{const raw=localStorage.getItem('gemzState');if(!raw)return null;const s=JSON.parse(raw);return s.deckVersion===DECK_VERSION&&Array.isArray(s.teams)&&s.teams.length>=2?s:null}catch(e){return null}}
+function checkSavedMatch(){const b=document.getElementById('resumeBtn');if(!b)return;const s=loadState();b.style.display=s?'inline-flex':'none'}
+function resumeSavedGame(){
+  const s=loadState();if(!s){showToast('No saved match found in this browser.');checkSavedMatch();return}
+  teams=s.teams;turn=Math.max(0,Math.min(s.turn||0,teams.length-1));used=new Set(s.used||[]);turnHistory=s.turnHistory||[];matchHistory=s.matchHistory||[];playedThisRound=s.playedThisRound||[];currentRound=s.currentRound||1;totalRounds=s.totalRounds||2;selectedMode=s.selectedMode||'mixed';selectedDifficulty=s.selectedDifficulty||'all';summaryPending=!!s.summaryPending;summaryReason=s.summaryReason||'Turn complete';scoreFixOpen=!!s.scoreFixOpen;matchPoolTotal=s.matchPoolTotal||cardsForFilters(selectedMode,selectedDifficulty).length;turnQuotaBase=s.turnQuotaBase||1;turnQuotaRemainder=s.turnQuotaRemainder||0;turnCardsAllowed=s.turnCardsAllowed||quotaForCurrentTurn();savedRemainingMs=Number.isFinite(s.remainingMs)?s.remainingMs:TURN_TIME*1000;card=DECK.find(c=>c.id===s.cardId)||null;
+  document.getElementById('count').value=String(teams.length);document.getElementById('modeSelect').value=selectedMode;document.getElementById('difficultySelect').value=selectedDifficulty;document.getElementById('roundsInput').value=String(totalRounds);
+  activateGame();updateUI();closeModal();
+  if(summaryPending){turnActive=false;gameLocked=true;showTurnSummary(summaryReason)}
+  else if(s.turnActive){turnActive=true;gameLocked=false;document.getElementById('draw').disabled=true;if(card)renderCard(card);else if(!chooseNextCard()){completeTurn('No eligible cards remain');return}document.getElementById('yes').disabled=false;document.getElementById('no').disabled=false;if(savedRemainingMs<=0){endTurn('Time’s up')}else startTurnTimer(savedRemainingMs)}
+  else prepareTurn();
+  checkSavedMatch();showToast('Saved match restored');
 }
 function updateContrastButton(){const enabled=document.body.classList.contains('high-contrast');const b=document.getElementById('contrastToggle');if(b){b.setAttribute('aria-pressed',String(enabled));b.textContent=enabled?'Standard Contrast':'High Contrast'}}
 function toggleHighContrast(){document.body.classList.toggle('high-contrast');try{localStorage.setItem('gemzContrast',document.body.classList.contains('high-contrast')?'high':'standard')}catch(e){}updateContrastButton();showToast(document.body.classList.contains('high-contrast')?'High contrast on':'Standard contrast on')}
-function saveState(){try{localStorage.setItem('gemzState',JSON.stringify({deckVersion:DECK_VERSION,teams,turn,used:[...used],currentRound,totalRounds,selectedMode,selectedDifficulty}))}catch(e){}}
-function clearState(){try{localStorage.removeItem('gemzState')}catch(e){}}
-function loadState(){try{const raw=localStorage.getItem('gemzState');if(!raw)return null;const s=JSON.parse(raw);return s.deckVersion===DECK_VERSION?s:null}catch(e){return null}}
 function validateDeck(){
-  const ids=new Set(),errors=[];
-  const modes=new Set(['trivia','quote','describe','action']);
-  DECK.forEach(c=>{if(!c.id||ids.has(c.id))errors.push(`${c.id||'missing'} duplicate id`);ids.add(c.id);if(!c.prompt)errors.push(`${c.id} prompt`);if(!c.answer)errors.push(`${c.id} answer`);if(!c.reference)errors.push(`${c.id} reference`);if(!c.sourceUrl)errors.push(`${c.id} sourceUrl`);if(!c.sourceTitle)errors.push(`${c.id} sourceTitle`);if(!modes.has(c.mode))errors.push(`${c.id} mode`);if(![1,2,3].includes(c.points))errors.push(`${c.id} points`);if(!['easy','medium','advanced'].includes(c.difficulty))errors.push(`${c.id} difficulty`);if(!Array.isArray(c.acceptedAnswers)||!c.acceptedAnswers.includes(c.answer))errors.push(`${c.id} acceptedAnswers`);if(c.mode==='describe'){for(const w of c.forbiddenWords||[]){if(String(c.prompt).toLowerCase().includes(String(w).toLowerCase()))errors.push(`${c.id} forbidden in prompt`);if(String(c.answer).toLowerCase()===String(w).toLowerCase())errors.push(`${c.id} answer forbidden`)}}});
-  if(errors.length)console.warn('GEMZ deck validation errors',errors);else console.log('GEMZ deck validation OK — 500 cards')
+  const ids=new Set(),errors=[],modes=new Set(['trivia','quote','describe','action']);
+  DECK.forEach(c=>{if(!c.id||ids.has(c.id))errors.push(`${c.id||'missing'} duplicate id`);ids.add(c.id);if(!c.prompt)errors.push(`${c.id} prompt`);if(!c.answer)errors.push(`${c.id} answer`);if(!c.reference)errors.push(`${c.id} reference`);if(!c.sourceUrl||!c.sourceUrl.startsWith('https://www.jw.org/'))errors.push(`${c.id} sourceUrl`);if(!c.sourceTitle)errors.push(`${c.id} sourceTitle`);if(!modes.has(c.mode))errors.push(`${c.id} mode`);if(![1,2,3].includes(c.points))errors.push(`${c.id} points`);if(!['easy','medium','advanced'].includes(c.difficulty))errors.push(`${c.id} difficulty`);if(!Array.isArray(c.acceptedAnswers)||!c.acceptedAnswers.includes(c.answer))errors.push(`${c.id} acceptedAnswers`);if(c.mode==='describe'){for(const w of c.forbiddenWords||[]){if(String(c.prompt).toLowerCase().includes(String(w).toLowerCase()))errors.push(`${c.id} forbidden in prompt`);if(String(c.answer).toLowerCase()===String(w).toLowerCase())errors.push(`${c.id} answer forbidden`)}}});
+  const diff=DECK.reduce((a,c)=>(a[c.difficulty]=(a[c.difficulty]||0)+1,a),{});
+  if(errors.length)console.warn('GEMZ deck validation errors',errors);else console.log('GEMZ deck validation OK — 500 cards',diff);
 }
-document.addEventListener('keydown',e=>{if(!document.getElementById('game').classList.contains('active')||document.getElementById('modalBg').classList.contains('show'))return;if(e.code==='Space'){e.preventDefault();if(!document.getElementById('draw').disabled)drawCard(false)}else if(e.key==='1'&&!document.getElementById('yes').disabled)scoreCard(true);else if(e.key==='2'&&!document.getElementById('no').disabled)scoreCard(false)})
-window.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('gemzContrast')==='high')document.body.classList.add('high-contrast')}catch(e){}updateContrastButton();teamSetup();validateDeck();});
+document.addEventListener('keydown',e=>{if(!document.getElementById('game').classList.contains('active')||document.getElementById('modalBg').classList.contains('show'))return;if(e.code==='Space'){e.preventDefault();if(!document.getElementById('draw').disabled)drawCard(false)}else if(e.key==='1'&&!document.getElementById('yes').disabled)scoreCard(true);else if(e.key==='2'&&!document.getElementById('no').disabled)scoreCard(false)});
+window.addEventListener('pagehide',saveState);
+window.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('gemzContrast')==='high')document.body.classList.add('high-contrast')}catch(e){}updateContrastButton();teamSetup();updateCardAvailability();checkSavedMatch();validateDeck()});
 </script>
 </body></html>
